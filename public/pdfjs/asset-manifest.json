@@ -1,0 +1,5 @@
+{
+  "pdfjsVersion": "6.2.108",
+  "worker": "/pdfjs/pdf.worker.mjs",
+  "standardFonts": "/pdfjs/standard_fonts/"
+}

@@ -1,40 +1,53 @@
 {
-  "name": "cv-website",
+  "name": "damon-keweisy-teacher-portfolio",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@11.19.0",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  },
   "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "clean:types": "node scripts/clean.mjs --types",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "npm run clean:types && next typegen && tsc --noEmit --incremental false",
     "format": "prettier --write .",
-    "check:format": "prettier --check ."
+    "check:format": "prettier --check .",
+    "check:content": "node scripts/check-content.mjs",
+    "check:certificates": "node scripts/check-certificates.mjs",
+    "check:media": "node scripts/check-media.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
+    "sync:pdf-assets": "node scripts/sync-pdf-assets.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "framer-motion": "^10.16.0",
-    "next": "^14.0.0",
-    "nodemailer": "^7.0.10",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-hook-form": "^7.47.0"
+    "motion": "13.1.1",
+    "next": "16.3.3",
+    "pdfjs-dist": "6.2.108",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@types/node": "^20.8.0",
-    "@types/nodemailer": "^7.0.2",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
-    "@typescript-eslint/eslint-plugin": "^7.0.0",
-    "@typescript-eslint/parser": "^7.0.0",
-    "autoprefixer": "^10.4.0",
-    "eslint": "^8.52.0",
-    "eslint-config-next": "^14.0.0",
-    "eslint-config-prettier": "^10.1.8",
-    "postcss": "^8.4.0",
-    "prettier": "^3.6.2",
-    "tailwindcss": "^3.3.0",
-    "typescript": "~5.5.4"
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.62.1",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "eslint": "10.9.1",
+    "eslint-config-next": "16.3.3",
+    "eslint-config-prettier": "10.1.8",
+    "postcss": "8.5.26",
+    "prettier": "3.9.6",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3"
   },
-  "overrides": {
-    "esbuild": ">=0.24.3"
+  "allowScripts": {
+    "fsevents@2.3.2": true,
+    "unrs-resolver@1.12.2": true
   }
 }

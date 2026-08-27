@@ -1,13 +1,27 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
-import React from 'react';
-import { profile } from '../data/profile';
+import { Manrope, Newsreader } from 'next/font/google';
+import type { ReactNode } from 'react';
+import { certificates } from '@/content/certificates';
+import { education, languages } from '@/content/qualifications';
+import { profile } from '@/content/profile';
 import './globals.css';
 
-const inter = Inter({
+const canonicalUrl = 'https://mahmoud-keweisy.github.io/';
+const focusLine = profile.professionalFocus.replaceAll(' | ', ' · ');
+const publicTitle = `${profile.name} — ${profile.role} in ${profile.location.city}`;
+const socialDescription = `${focusLine} · ${profile.location.label}`;
+
+const manrope = Manrope({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-manrope',
   display: 'swap',
+});
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-newsreader',
+  display: 'swap',
+  style: ['normal', 'italic'],
 });
 
 export const viewport: Viewport = {
@@ -16,38 +30,41 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   viewportFit: 'cover',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F2F2F2' },
-    { media: '(prefers-color-scheme: dark)', color: '#00010D' },
-  ],
+  themeColor: '#090a09',
+  colorScheme: 'dark',
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.seo.canonicalUrl),
-  title: profile.seo.title,
-  description: profile.seo.description,
-  authors: [{ name: profile.name, url: profile.seo.canonicalUrl }],
-  creator: profile.name,
-  keywords: profile.seo.keywords,
-  icons: {
-    icon: '/icon',
-    shortcut: '/favicon.ico',
-    apple: '/apple-icon',
+  metadataBase: new URL(canonicalUrl),
+  title: {
+    default: publicTitle,
+    template: `%s · ${profile.name}`,
   },
+  description: profile.seoDescription,
+  applicationName: `${profile.name} — ${profile.role}`,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
+  alternates: { canonical: canonicalUrl },
+  keywords: [
+    profile.name,
+    'English teacher Warsaw',
+    'British English teacher',
+    'RP pronunciation',
+    'young learner English',
+    'TESOL teacher Warsaw',
+  ],
   openGraph: {
-    type: 'website',
+    type: 'profile',
     locale: 'en_GB',
-    url: profile.seo.canonicalUrl,
-    title: profile.name,
-    description: profile.summary,
+    url: canonicalUrl,
+    title: `${profile.name} — ${profile.role}`,
+    description: socialDescription,
     siteName: profile.name,
-    images: ['/opengraph-image'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: profile.seo.title,
-    description: profile.seo.description,
-    images: ['/twitter-image'],
+    title: `${profile.name} — ${profile.role}`,
+    description: socialDescription,
   },
   robots: {
     index: true,
@@ -55,78 +72,60 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
+      'max-video-preview': -1,
     },
   },
+  category: 'education',
 };
 
-const socialSameAs = Object.values(profile.social)
-  .filter(Boolean)
-  .map((value) => {
-    if (typeof value === 'string' && value.includes('@') && !value.startsWith('http')) {
-      return `mailto:${value}`;
-    }
-    return value as string;
-  })
-  .filter((value) => typeof value === 'string' && /^(https?:\/\/|mailto:)/.test(value));
-
-const jsonLd = {
+const personStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  jobTitle: profile.title,
+  url: canonicalUrl,
+  jobTitle: profile.role,
+  description: profile.introduction,
+  email: `mailto:${profile.contact.email}`,
+  telephone: profile.contact.phone,
+  sameAs: [profile.contact.linkedIn.url],
   address: {
     '@type': 'PostalAddress',
-    addressLocality: profile.location,
+    addressLocality: profile.location.city,
+    addressCountry: 'PL',
   },
-  email: profile.email,
-  telephone: profile.phone,
-  url: profile.seo.canonicalUrl,
-  image: profile.avatar,
-  description: profile.summary,
-  sameAs: socialSameAs,
-  worksFor: profile.experience.map((exp) => ({
-    '@type': 'Organization',
-    name: exp.company,
+  knowsLanguage: languages.map((language) => ({
+    '@type': 'Language',
+    name: language.language,
   })),
-  alumniOf: profile.education.map((edu) => ({
+  alumniOf: education.map((record) => ({
     '@type': 'EducationalOrganization',
-    name: edu.school,
+    name: record.institution,
   })),
-  hasCredential: profile.certifications.map((cert) => ({
+  hasCredential: certificates.map((certificate) => ({
     '@type': 'EducationalOccupationalCredential',
-    name: cert.name,
-    credentialCategory: 'certificate',
+    name: certificate.title,
+    credentialCategory: 'TESOL certificate',
     recognizedBy: {
       '@type': 'Organization',
-      name: cert.issuer,
+      name: certificate.issuer,
     },
+    url: certificate.verification.url,
   })),
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-GB" className={inter.variable}>
-      <head>
+    <html lang="en-GB" className={`${manrope.variable} ${newsreader.variable}`}>
+      <body>
+        {children}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd),
+            __html: JSON.stringify(personStructuredData).replaceAll('<', '\\u003c'),
           }}
         />
-      </head>
-      <body className="bg-neutral-50 font-sans text-neutral-900 antialiased selection:bg-primary-100 selection:text-primary-800 dark:bg-slate-950 dark:text-neutral-50 dark:selection:bg-primary-700 dark:selection:text-white">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary-500 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-300"
-        >
-          Skip to main content
-        </a>
-        <div className="min-h-dvh pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]">
-          {children}
-        </div>
       </body>
     </html>
   );

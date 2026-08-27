@@ -1,0 +1,10 @@
+[submodule "vendor/design-references/21st-codex-plugin"]
+	path = vendor/design-references/21st-codex-plugin
+	url = https://github.com/21st-dev/codex-plugin.git
+	branch = main
+	shallow = true
+[submodule "vendor/design-references/web-interface-guidelines"]
+	path = vendor/design-references/web-interface-guidelines
+	url = https://github.com/vercel-labs/web-interface-guidelines.git
+	branch = main
+	shallow = true

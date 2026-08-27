@@ -1,69 +1,104 @@
-# Mahmoud Keweisy – Digital CV
+# Damon Keweisy — teacher portfolio
 
-A modern, responsive digital CV built with Next.js, React, TypeScript, and Tailwind CSS. Features include dark mode, smooth animations, print-friendly layout, and full accessibility support.
+A static, editorial portfolio for Damon Keweisy, an English Teacher in Warsaw.
+The site is built around British English, RP pronunciation, practical
+communication and verifiable teaching qualifications.
 
-## Features
+## Architecture
 
-- 🎨 Modern design with glass-morphism effects
-- 🌓 Dark mode with system preference detection
-- 📱 Fully responsive (mobile, tablet, desktop)
-- ♿ WCAG 2.1 AA accessibility compliant
-- 🖨️ Print-optimized CV layout
-- ⚡ Optimized performance with lazy loading
-- 🎭 Smooth animations with Framer Motion
-- 📧 Contact form integration
-- 🔍 SEO optimized with structured data
+- Next.js App Router with static export and Server Components by default
+- Typed source content under `content/`
+- Small client islands for navigation, PDF.js certificate rendering and the
+  introduction-film ending with its accessible transcript
+- Tailwind CSS 4 for the build pipeline, with a bespoke semantic-token system in
+  `app/globals.css`
+- GitHub Pages deployment from generated `out/` output
 
-## Tech Stack
+The local content model and components take precedence over external component
+examples. Read `AGENTS.md` and `docs/design/` before changing user-facing work.
 
-- **Framework**: Next.js 14
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Form Handling**: React Hook Form
-- **Deployment**: Static export for GitHub Pages
+## Local development
 
-## Getting Started
+Use the Node and npm versions declared in `.nvmrc` and `package.json`.
 
-Install dependencies:
-
-\`\`\`bash
-npm install
-\`\`\`
-
-Run development server:
-
-\`\`\`bash
+```bash
+npm ci
 npm run dev
-\`\`\`
+```
 
-Build for production:
+The complete local quality sequence is:
 
-\`\`\`bash
+```bash
+npm run check:format
+npm run lint
+npm run typecheck
+npm run check:content
+npm run check:certificates
+npm run check:media
 npm run build
-\`\`\`
+npm run check:pages
+npm run test:e2e
+```
 
-## Project Structure
+`npm run clean` removes only `.next/` and `out/`. Playwright covers Chromium,
+Firefox and WebKit; install its local browser binaries with
+`npx playwright install chromium firefox webkit` when needed.
 
-- \`app/\` - Next.js App Router pages and layouts
-- \`components/\` - React components
-- \`data/\` - Profile data and content
-- \`hooks/\` - Custom React hooks
-- \`lib/\` - Utility functions
-- \`public/\` - Static assets
+## Content and evidence
 
-## Customization
+- `content/profile.ts` — identity, positioning and contact details
+- `content/experience.ts` — teaching and secondary professional experience
+- `content/teaching.ts` — approach, classroom practice and sample frameworks
+- `content/qualifications.ts` — education, skills, languages and development
+- `content/certificates.ts` — public credential model
+- `content/media.ts` — explicit introduction-film asset availability
+- `content/media-provenance.json` — approved media hashes, geometry, codecs and
+  caption provenance
+- `content/certificate-provenance.json` — source mapping, hashes, geometry and
+  annotation evidence for the four original PDFs
 
-Update your information in \`data/profile.ts\` to customize the CV content including experience, education, skills, certifications, and projects.
+The certificate originals live in `public/certificates/`. Do not edit or
+re-export them. `npm run check:certificates` verifies their byte hashes and
+metadata; `npm run sync:pdf-assets` refreshes the checked-in PDF.js worker and
+standard-font assets after an intentional `pdfjs-dist` update.
 
-### Adding Project Galleries
+## Introduction film
 
-To add a project with an image gallery:
+The approved 78.6-second film, deliberate poster and en-GB WebVTT track live in
+`public/media/`. The supplied film already contains open English captions, so
+the maintained text track is not attached as a second overlapping caption
+layer; the HTML transcript remains available immediately below the player.
+Playback never autostarts, uses metadata-only preload and ends in the contact
+composition.
 
-- Place images under `public/projects/<project-slug>/` (e.g., `public/projects/mini-misie/`).
-- Add a project entry in `data/profile.ts` with `name`, `description`, `technologies`, optional `image` (cover), and set `demo` to the internal route (e.g., `/projects/mini-misie/`).
-- Create a page at `app/projects/<project-slug>/page.tsx` to render the gallery. The existing `mini-misie` page is an example that auto-loads images from the corresponding `public` folder.
+`content/media.ts` publishes all media paths and the transcript together.
+`content/media-provenance.json` records source properties and immutable hashes;
+`npm run check:media` verifies the files, caption timing, transcript contract
+and fast-start delivery. When replacing the film, update the video, deliberate
+poster, accurate captions, transcript and provenance record as one reviewed
+change.
 
-## License
+## Design references
 
-© 2025 Mahmoud Keweisy. All rights reserved.
+Updateable design guidance is pinned as git submodules under
+`vendor/design-references/`. The selection and usage contract is documented in
+`docs/design/REFERENCE_USAGE.md`. References inform decisions; they are not
+runtime dependencies or permission to bypass the established local system.
+
+Initialise or refresh them with:
+
+```bash
+git submodule update --init --recursive
+git submodule update --remote --merge
+```
+
+Review upstream changes before committing a new submodule revision.
+
+## Deployment
+
+`.github/workflows/ci.yml` runs the clean quality, build, browser and
+accessibility suite. `.github/workflows/deploy.yml` deploys `out/` with the
+official GitHub Pages actions only after CI succeeds on `main`; manual dispatch
+also runs the critical checks before upload. `npm run check:pages` validates the
+finished artifact, including root routing, `.nojekyll`, Pages size/link rules,
+canonical metadata and extension-bearing icon/social-image assets.

@@ -1,18 +1,20 @@
-# Ignore build and dependency artifacts
-node_modules
-.next
-out
-coverage
+# Dependencies and generated output
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+_next/
+
+# External references and local working data
+vendor/
+tmp/
+
+# Generated or machine-managed files
 package-lock.json
-
-# Ignore generated/static content
-public
-_next
-
-# Misc caches/logs
+public/certificates/
+public/pdfjs/
 *.log
 *.cache
 .eslintcache
-
-# Do not format HTML snapshot exports
-404/
