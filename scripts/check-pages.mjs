@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const repositoryRoot = path.resolve(process.cwd());
 const outputRoot = path.join(repositoryRoot, 'out');
-const siteOrigin = 'https://mahmoud-keweisy.github.io';
+const siteOrigin = 'https://damonkeweisy.github.io';
 const pagesArtifactLimit = 10 * 1024 ** 3;
 const repositoryFileLimit = 100 * 1024 ** 2;
 const failures = [];

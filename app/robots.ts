@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://mahmoud-keweisy.github.io/sitemap.xml',
-    host: 'https://mahmoud-keweisy.github.io',
+    sitemap: 'https://damonkeweisy.github.io/sitemap.xml',
+    host: 'https://damonkeweisy.github.io',
   };
 }

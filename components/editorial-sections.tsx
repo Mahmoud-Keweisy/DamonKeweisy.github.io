@@ -37,8 +37,8 @@ export function ProfileSection() {
           </h2>
           <p className="section-intro">{profile.introduction}</p>
           <p className="profile-statement">
-            Learners need to <em>hear, understand, practise and use</em> English. Structure gives
-            each of those moments a clear purpose.
+            Each lesson focuses on <em>speaking, listening, understanding and practice</em> guided
+            by clear structure and purpose.
           </p>
           <div className="profile-support" aria-label="Teaching methods">
             <p>Classroom practice</p>
@@ -73,8 +73,8 @@ export function ExperienceSection() {
           Teaching in Warsaw.
         </h2>
         <p className="section-intro">
-          Experience across preschool and primary-school classrooms, with lessons shaped around
-          practical language, participation and clear routines.
+          Preschool and primary-school teaching experience with lessons centred on participation,
+          clear language models and practical communication.
         </p>
 
         <ol className="experience-list">
@@ -160,9 +160,8 @@ export function PracticeSection() {
           From instruction to communication.
         </h2>
         <p className="section-intro">
-          Preschool learners encounter English through story, rhythm, activity and response.
-          Primary-school learners build vocabulary, pronunciation, basic grammar and speaking
-          confidence through guided use.
+          Preschool learners engage through story, rhythm and activity. Primary-school learners
+          build vocabulary, pronunciation and confidence through guided practice and active use.
         </p>
 
         <div className="practice-notes">
@@ -266,8 +265,8 @@ export function QualificationsSection() {
           Study supported by evidence.
         </h2>
         <p className="section-intro">
-          Formal TESOL study sits alongside continuing classroom experience, reflection and further
-          academic study.
+          TESOL professional study combined with ongoing classroom experience and further academic
+          development.
         </p>
 
         <div className="qualification-layout">

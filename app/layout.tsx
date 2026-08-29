@@ -6,7 +6,7 @@ import { education, languages } from '@/content/qualifications';
 import { profile } from '@/content/profile';
 import './globals.css';
 
-const canonicalUrl = 'https://mahmoud-keweisy.github.io/';
+const canonicalUrl = 'https://damonkeweisy.github.io/';
 const focusLine = profile.professionalFocus.replaceAll(' | ', ' · ');
 const publicTitle = `${profile.name} — ${profile.role} in ${profile.location.city}`;
 const socialDescription = `${focusLine} · ${profile.location.label}`;

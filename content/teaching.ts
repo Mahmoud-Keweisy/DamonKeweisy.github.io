@@ -42,7 +42,7 @@ export interface SampleLessonFramework {
 
 export const teachingApproach = {
   summary:
-    'Lessons are structured, age-appropriate and adapted to the learner group. Speaking, clear pronunciation, communication and vocabulary are developed through guided learning, active practice and predictable routines.',
+    'Structured, age-appropriate lessons developed through guided learning, active practice and predictable routines. Speaking, pronunciation, communication and vocabulary grow together.',
   values: [
     'Students should use English during the lesson.',
     'Instructions and language models should be clear.',
@@ -104,31 +104,27 @@ export const teachingApproach = {
 export const teachingFocus = [
   {
     title: 'Speaking',
-    description: 'Frequent opportunities to use English actively and develop speaking confidence.',
+    description: 'Active English use and growing speaking confidence.',
   },
   {
     title: 'Pronunciation',
-    description:
-      'Clear models, careful repetition and greater awareness of natural spoken British English.',
+    description: 'Clear models and natural RP pronunciation through repetition.',
   },
   {
     title: 'Vocabulary',
-    description: 'Useful language introduced and practised in meaningful classroom contexts.',
+    description: 'Language developed through meaningful classroom contexts.',
   },
   {
     title: 'Communication',
-    description:
-      'English taught as a practical tool for interaction, not only an academic subject.',
+    description: 'English as a practical communication tool.',
   },
   {
     title: 'Learner engagement',
-    description:
-      'Games, storytelling, activities and interaction selected for the learner group and objective.',
+    description: 'Activities matched to learner group and objective.',
   },
   {
     title: 'Classroom structure',
-    description:
-      'Clear routines, expectations and transitions that create the conditions for participation.',
+    description: 'Routines and structure that support participation.',
   },
 ] as const satisfies readonly TeachingFocus[];
 
@@ -174,17 +170,16 @@ export const classroomPractice = {
   management: {
     title: 'Structure that supports learning',
     description:
-      'Predictable routines, clear instructions, purposeful transitions and active monitoring help learners participate in a focused, respectful environment.',
+      'Predictable routines and clear transitions support focused, respectful participation.',
   },
   adaptation: {
     title: 'Teaching that responds',
     description:
-      'Pace, repetition, instructions, support and active practice are adjusted to learner level, developmental stage, participation and classroom needs.',
+      'Teaching adjusted to learner level, pace, developmental stage and classroom situation.',
   },
   pronunciation: {
     title: 'British English in use',
-    description:
-      'Listening, repetition and contextual speaking connect clear RP pronunciation with practical communication and growing confidence.',
+    description: 'RP pronunciation through listening, repetition and practical communication.',
   },
 } as const;
 

@@ -71,16 +71,14 @@ export const supportingCourses = [
 ] as const satisfies readonly SupportingCourse[];
 
 export const professionalDevelopment = [
-  'Further study alongside classroom experience',
   'Teacher development through practice and reflection',
-  'A TESOL foundation in English-language teaching principles and second-language acquisition theory',
+  'TESOL foundation in language-teaching principles and second-language acquisition',
 ] as const;
 
 export const leadershipActivities = [
-  'Organised English-themed classroom activities',
-  'Led interactive sessions focused on speaking confidence',
-  'Assisted with school-wide cultural and language events',
-  'Contributed beyond individual lesson delivery',
+  'Organised classroom-based language activities',
+  'Led speaking-confidence sessions',
+  'Participated in school-wide cultural events',
 ] as const;
 
 export const skills = [
