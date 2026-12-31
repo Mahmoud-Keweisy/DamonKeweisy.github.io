@@ -1,18 +1,28 @@
 # Deployment runbook
 
-Nothing here happens by itself. The deploy workflow runs only when someone starts it by hand and types the confirmation.
+The site is live at https://mahmoud-keweisy.github.io/DamonKeweisy.github.io/. Pages serves the finished files on the `gh-pages` branch. Pushing to `main` changes nothing on the site.
 
-## Before the first release
+GitHub refuses to run this repository's own workflows: "The job was not started because your account is locked due to a billing issue." Only the account owner can clear that, in the account's billing settings. Until then CI fails at once, whatever the code, and releases are made from a computer.
 
-1. **Mahmoud approves the content**, including his telephone number, the film and the four certificates being public. The two World TESOL Academy documents print his middle name, and the letter names the person who signed it. In the film he introduces himself as Damon and calls himself a British English speaker.
-2. **Change the Pages source first.** In the repository settings, under Pages, set Source to **GitHub Actions**. Only an account with admin rights can do this. Pages currently builds straight from the `main` branch, so merging first would publish the raw repository instead of the site.
-3. **Keep the repository name.** The address stays `https://mahmoud-keweisy.github.io/DamonKeweisy.github.io/`, as Mahmoud prefers. The workflow reads it from Pages, so a later rename would need no code change, but links to the old address would stop working.
+## Before a release
 
-## Release
+1. **Mahmoud approves the change.** For the first release this included his telephone number, the film, the four certificates and the employers' logos.
+2. **Keep the repository name.** The address stays as it is, as Mahmoud prefers. After a rename, links to the old address would stop working.
 
-1. Merge the approved branch into `main` and wait for the CI workflow to pass.
-2. Open Actions, choose **Deploy to GitHub Pages**, choose Run workflow on `main`, and type `publish`.
-3. The workflow builds with `SITE_RELEASE=approved`, repeats every check, and publishes that same build.
+## Release from a computer
+
+1. Commit the approved change to `main`. Take a fresh clone, on the Node version in `.nvmrc`, and run `npm ci`.
+2. Run every check that `deploy.yml` lists.
+3. Build with `SITE_RELEASE=approved npm run build`, then run `npm run check:pages` and `SITE_RELEASE=approved npm run test:e2e`.
+4. Replace the contents of the `gh-pages` branch with the contents of `out/`, including `.nojekyll`. Name the source commit in the message, and push. Pages publishes within a minute or two.
+
+## Release with the workflow
+
+Possible once the billing lock is cleared.
+
+1. In the repository settings, under Pages, set Source to **GitHub Actions**. Only an account with admin rights can do this. The site stays up meanwhile.
+2. Open Actions, choose **Deploy to GitHub Pages**, choose Run workflow on `main`, and type `publish`. It repeats every check and publishes that same build.
+3. Delete the `gh-pages` branch, which is then unused.
 
 ## Straight after
 
@@ -24,7 +34,7 @@ Nothing here happens by itself. The deploy workflow runs only when someone start
 
 ## Undo a release
 
-Run the deploy workflow again from an earlier commit that was good, or choose **Unpublish site** in the Pages settings to take the site offline at once.
+Push an earlier good version to `gh-pages` as a new commit, or choose **Unpublish site** in the Pages settings to take the site offline at once.
 
 ## The introduction film
 

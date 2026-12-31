@@ -1,8 +1,8 @@
 # Repository instructions
 
-## Not released
+## Releases
 
-Mahmoud must approve the site, and the user must separately authorise release. Until then do not publish, push, merge, enable deployment, change repository settings or send files. Ordinary builds stay closed to search engines; only `SITE_RELEASE=approved` opens them. See docs/DEPLOYMENT.md.
+The site is live. It was first released on 31 December 2026 with Mahmoud's approval. Each later release needs the same two steps: Mahmoud approves the change, and the user separately authorises it. Until then do not push, merge, publish or change repository settings. Pages serves the `gh-pages` branch, so never point it at `main`, which holds the source. Ordinary builds stay closed to search engines; only `SITE_RELEASE=approved` opens them. See docs/DEPLOYMENT.md.
 
 ## Facts and privacy
 

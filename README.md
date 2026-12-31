@@ -1,8 +1,8 @@
 # Mahmoud Keweisy, English teacher
 
-A one-page professional profile for schools, published as static files on GitHub Pages. Next.js builds the page once; visitors receive HTML, CSS and a 3 KB script. The certificate viewer loads PDF.js only when someone opens a document.
+A one-page professional profile for schools, published as static files on GitHub Pages. Next.js builds the page once; visitors receive HTML, CSS and a 4 KB script. The certificate viewer loads PDF.js only when someone opens a document.
 
-**Not released.** Every ordinary build asks search engines to stay away. Releasing needs Mahmoud's approval and follows [the deployment runbook](docs/DEPLOYMENT.md).
+The site is live at https://mahmoud-keweisy.github.io/DamonKeweisy.github.io/. Every ordinary build asks search engines to stay away. Releasing a change needs Mahmoud's approval and follows [the deployment runbook](docs/DEPLOYMENT.md).
 
 ## Work on it
 
