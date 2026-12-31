@@ -1,118 +1,36 @@
-#!/usr/bin/env node
+// Text rules for the source: British English, no private material and no retired identity.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { findPrivate } from './private.mjs';
 
-import { readdir, readFile, stat } from 'node:fs/promises';
-import path from 'node:path';
+const listed = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], {
+  encoding: 'utf8',
+});
+const text = /\.(tsx?|mjs|css|md|ya?ml|json|txt|html|svg)$/;
+const files = listed.split('\0').filter((name) => text.test(name));
+const problems = [];
+const american =
+  /\b(color(?!-)|colors|center(?!ed-)|organize[ds]?|recognize[ds]?|specialize[ds]?|behavior|favorite|program(?:me)?r)\b/i;
 
-const repositoryRoot = path.resolve(process.cwd());
-const sourceRoots = ['app', 'components', 'content'];
-const sourceExtensions = new Set(['.ts', '.tsx', '.json']);
-const failures = [];
-
-async function walk(relativePath) {
-  const absolutePath = path.join(repositoryRoot, relativePath);
-  const metadata = await stat(absolutePath);
-
-  if (metadata.isFile()) return [relativePath];
-
-  const entries = await readdir(absolutePath, { withFileTypes: true });
-  const nested = await Promise.all(
-    entries.map((entry) => walk(path.join(relativePath, entry.name)))
-  );
-  return nested.flat();
-}
-
-const sourceFiles = (await Promise.all(sourceRoots.map((root) => walk(root))))
-  .flat()
-  .filter((file) => sourceExtensions.has(path.extname(file)));
-
-const sourceText = new Map(
-  await Promise.all(
-    sourceFiles.map(async (file) => [file, await readFile(path.join(repositoryRoot, file), 'utf8')])
-  )
-);
-
-const legacyPublicName = /\bMahmoud\s+Keweisy\b/i;
-for (const [file, contents] of sourceText) {
-  if (legacyPublicName.test(contents)) {
-    failures.push(`${file}: contains the prohibited legacy public name`);
+for (const name of files) {
+  if (/^(package-lock\.json|vendor\/|public\/licences\/)/.test(name)) continue;
+  const source = await readFile(name, 'utf8').catch(() => '');
+  for (const reason of findPrivate(source)) problems.push(`${name}: ${reason}`);
+  if (!/^(content|components|app)\//.test(name)) continue;
+  for (const [index, line] of source.split('\n').entries()) {
+    const words = line.replace(/className=\S+|style=\S+/g, '');
+    if (name.startsWith('content/') && american.test(words))
+      problems.push(`${name}:${index + 1}: American spelling`);
+    if (/[\u2014]/.test(line)) problems.push(`${name}:${index + 1}: em dash`);
+    if (/lorem ipsum|TODO|FIXME/i.test(line)) problems.push(`${name}:${index + 1}: placeholder`);
   }
 }
 
-const allAuthoredText = [...sourceText.values()].join('\n');
-const requiredSignals = [
-  ['Damon Keweisy', /Damon Keweisy/],
-  ['English Teacher', /English Teacher/],
-  ['British English', /British English/],
-  ['RP Pronunciation', /RP Pronunciation/],
-  ['Warsaw, Poland', /Warsaw, Poland/],
-  ['public document language en-GB', /lang="en-GB"/],
-  ['email address', /DamonKeweisy@gmail\.com/],
-  ['telephone number', /\+48 729 403 156/],
-  ['sample lesson disclosure', /Sample framework/],
-  ['references statement', /Professional references are available upon request\./],
-];
+const tracked = listed.split('\0');
+for (const name of tracked)
+  if (/drive-download|\.docx?$|(^|\/)(cv|resume)[^/]*\.pdf$|instinct/i.test(name))
+    problems.push(`${name}: private material must stay outside the repository`);
 
-for (const [label, pattern] of requiredSignals) {
-  if (!pattern.test(allAuthoredText)) failures.push(`Missing required ${label}`);
-}
-
-const distinctiveAmericanSpellings = [
-  /\bbehavior(?:al)?\b/i,
-  /\bcentered\b/i,
-  /\bpersonalized\b/i,
-  /\bspecializ(?:e|ed|es|ing)\b/i,
-  /\borganize(?:d|s|r|rs|ing)?\b/i,
-  /\bprograms?\b/i,
-  /\blicense\b/i,
-];
-
-for (const [file, contents] of sourceText) {
-  if (!file.startsWith('content/')) continue;
-
-  for (const pattern of distinctiveAmericanSpellings) {
-    const match = contents.match(pattern);
-    if (match) failures.push(`${file}: possible US-English spelling “${match[0]}”`);
-  }
-}
-
-const exportedHome = path.join(repositoryRoot, 'out', 'index.html');
-try {
-  const html = await readFile(exportedHome, 'utf8');
-  const visibleText = html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#x20;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&#x27;|&apos;/gi, '’')
-    .replace(/&quot;/gi, '"')
-    .replace(/\s+/g, ' ');
-
-  if (legacyPublicName.test(visibleText)) {
-    failures.push(
-      'out/index.html: exported visible text contains the prohibited legacy public name'
-    );
-  }
-
-  for (const pattern of distinctiveAmericanSpellings) {
-    const match = visibleText.match(pattern);
-    if (match) failures.push(`out/index.html: possible US-English spelling “${match[0]}”`);
-  }
-} catch (error) {
-  if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
-}
-
-if (failures.length > 0) {
-  console.error('Content integrity checks failed:');
-  for (const failure of failures) console.error(`- ${failure}`);
-  process.exitCode = 1;
-} else {
-  console.log(
-    `Content integrity checks passed across ${sourceFiles.length} authored files${await stat(
-      exportedHome
-    ).then(
-      () => ' and the exported home page',
-      () => ''
-    )}.`
-  );
-}
+assert.equal(problems.length, 0, problems.join('\n'));
+console.log(`Content checked in ${files.length} files.`);

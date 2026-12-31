@@ -12,10 +12,7 @@ For this authorised portfolio rebuild, use sources in this order:
 6. Rendered review at representative widths and with keyboard/reduced-motion
    settings.
 
-Legacy components, styles, generated pages and exported output do **not** take
-precedence for this one rebuild. They may be inspected to find approved assets
-or identify removal work, but they are not design references. After the rebuild
-creates the new local system, that system takes precedence over all external
+The rebuild is complete. Its local system now takes precedence over all external
 sources and generated components.
 
 References provide questions, patterns and implementation evidence—not a global
@@ -53,7 +50,7 @@ Consult
 interaction, layout, content, form, performance and design guidance. Use
 `command.md` as a compact source audit.
 
-Vercel-specific copy preferences are not Damon’s brand. Apply only the general
+Vercel-specific copy preferences are not Mahmoud’s brand. Apply only the general
 interface and Next.js guidance that fits this portfolio. When a recommendation
 conflicts with WCAG, the approved brief or the local system, use the stronger
 applicable requirement.
@@ -98,7 +95,7 @@ adapting anything.
 | Portfolio narrative or hierarchy          | `DESIGN_DIRECTION.md` and real typed content  | 21st UI explore guidance when direction remains open |
 | New rebuild component                     | New local tokens/components                   | 21st UI build guidance                               |
 | Accessible React primitive                | Existing new local component                  | shadcn MCP with explicit `@shadcn` registry          |
-| Interaction, focus, form or responsive QA | `INTERACTION_RULES.md` and `ACCESSIBILITY.md` | Vercel interface guidance                            |
+| Interaction, focus, form or responsive QA | `DESIGN_SYSTEM.md` and `ACCESSIBILITY.md`     | Vercel interface guidance                            |
 | Final design critique                     | Rendered interface and anti-generic checklist | Both local upstream review sources                   |
 
 Do not use a branded enterprise design system merely because it is reputable.
@@ -119,6 +116,19 @@ Reviewed on 27 August 2026:
 
 This pair deliberately combines an art-direction workflow with a concrete
 quality checklist. It does not install a universal theme.
+
+## Logos
+
+Each logo is the property of the organisation it names. It is used only to identify where Mahmoud worked and suggests no endorsement. All were taken from the organisations' own sites on 31 December 2026. `npm run logos` trims the empty edges and saves them as WebP, and changes nothing else.
+
+| File                          | Source                                                         |
+| ----------------------------- | -------------------------------------------------------------- |
+| `public/logos/active-school`  | activeschool.edu.pl, `/wp-content/uploads/2017/01/logo.png`    |
+| `public/logos/mini-misie`     | minimisie.pl, `/wp-content/uploads/2020/09/minimisie_logo.png` |
+| `public/logos/little-academy` | littleacademy.pl, `/wp-content/uploads/2024/06/logo-1.webp`    |
+| `public/logos/web-tatweer`    | webtatweer.com, `/cdn/webtatweerlogo.png`                      |
+
+Little Academy also publishes a version with the British Council's logo. It is not used here, because it would suggest a link that Mahmoud has not claimed.
 
 ## Initialise and update
 

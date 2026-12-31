@@ -16,7 +16,8 @@ export default defineConfig([
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     rules: {
-      '@next/next/no-img-element': 'warn',
+      // Images are pre-sized and exported as they are, so next/image would add nothing.
+      '@next/next/no-img-element': 'off',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'no-var': 'error',
       'prefer-const': 'error',

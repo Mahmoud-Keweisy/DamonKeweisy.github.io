@@ -1,124 +1,140 @@
-import type { YearMonth } from './experience';
+export type DocumentId = 'tesol' | 'letter' | 'principles' | 'acquisition';
 
-export interface EducationRecord {
-  readonly qualification: string;
-  readonly institution: string;
-  readonly location: string;
-  readonly period: {
-    readonly startYear: number;
-    readonly ongoing: boolean;
-    readonly display: string;
-  };
-}
-
-export interface ProfessionalQualification {
+export interface CertificateDocument {
+  readonly id: DocumentId;
   readonly title: string;
   readonly issuer: string;
-  readonly platform: string;
-  readonly completed: YearMonth;
-  readonly displayDate: string;
+  readonly date: string;
+  readonly isoDate: string;
+  readonly type: string;
+  readonly reference?: string;
+  readonly status: string;
+  readonly file: `/certificates/${string}.pdf`;
+  readonly size: string;
+  readonly check?: { readonly label: string; readonly url: `https://${string}` };
+  /** Page size in PDF points, taken from the original. */
+  readonly page: readonly [width: number, height: number];
+  readonly alt: string;
 }
 
-export interface SupportingCourse {
-  readonly kind: 'supporting-course';
-  readonly title: string;
-  readonly provider: string;
-  readonly evidence: 'individual-course-certificate';
-}
-
-export interface Language {
-  readonly language: string;
-  readonly level: string;
-  readonly detail: string;
-}
-
-export const education = [
+/** The four issuer documents, in hanging order. */
+export const documents: readonly CertificateDocument[] = [
   {
-    qualification: 'BSc Computer Science',
-    institution: 'Akademia Ekonomiczno-Humanistyczna w Warszawie',
-    location: 'Warsaw, Poland',
-    period: {
-      startYear: 2022,
-      ongoing: true,
-      display: '2022 – Present',
-    },
-  },
-] as const satisfies readonly EducationRecord[];
-
-export const professionalQualifications = [
-  {
-    title: 'TESOL Professional Certificate',
-    issuer: 'Arizona State University',
-    platform: 'Coursera',
-    completed: '2024-01',
-    displayDate: 'Jan 2024',
-  },
-] as const satisfies readonly ProfessionalQualification[];
-
-export const supportingCourses = [
-  {
-    kind: 'supporting-course',
+    id: 'principles',
     title: 'Teach English Now! Foundational Principles',
-    provider: 'Arizona State University via Coursera',
-    evidence: 'individual-course-certificate',
+    issuer: 'Arizona State University, through Coursera',
+    date: '28 January 2024',
+    isoDate: '2024-01-28',
+    type: 'Certificate for an individual online course',
+    reference: 'W8KNQX3EN9MX',
+    status: 'Coursera confirms this certificate on its own page.',
+    file: '/certificates/coursera-foundational-principles.pdf',
+    size: '374 KB',
+    check: { label: 'Check with Coursera', url: 'https://coursera.org/verify/W8KNQX3EN9MX' },
+    page: [792, 612],
+    alt: 'Course certificate from Arizona State University and Coursera for Teach English Now! Foundational Principles, dated 28 January 2024',
   },
   {
-    kind: 'supporting-course',
+    id: 'acquisition',
     title: 'Teach English Now! Theories of Second Language Acquisition',
-    provider: 'Arizona State University via Coursera',
-    evidence: 'individual-course-certificate',
+    issuer: 'Arizona State University, through Coursera',
+    date: '2 February 2024',
+    isoDate: '2024-02-02',
+    type: 'Certificate for an individual online course',
+    reference: 'SBRP4CPCHNG2',
+    status: 'Coursera confirms this certificate on its own page.',
+    file: '/certificates/coursera-second-language-acquisition.pdf',
+    size: '310 KB',
+    check: { label: 'Check with Coursera', url: 'https://coursera.org/verify/SBRP4CPCHNG2' },
+    page: [792, 612],
+    alt: 'Course certificate from Arizona State University and Coursera for Teach English Now! Theories of Second Language Acquisition, dated 2 February 2024',
   },
-] as const satisfies readonly SupportingCourse[];
+  {
+    id: 'tesol',
+    title: '120-Hour TESOL/TEFL Certificate',
+    issuer: 'World TESOL Academy',
+    date: '29 November 2023',
+    isoDate: '2023-11-29',
+    type: 'Teaching certificate, accredited by ACCREDITAT and The CPD Certification Service',
+    reference: 'WTA22278291',
+    status: 'The academy has no public record page. It checks certificate numbers through a form.',
+    file: '/certificates/world-tesol-academy-120-hour-tesol-tefl.pdf',
+    size: '3.1 MB',
+    check: {
+      label: 'Ask the academy',
+      url: 'https://www.worldtesolacademy.com/certificate-verification/',
+    },
+    page: [2000, 1413],
+    alt: '120-Hour TESOL/TEFL Certificate from World TESOL Academy, number WTA22278291, dated 29 November 2023',
+  },
+  {
+    id: 'letter',
+    title: 'Letter of recommendation',
+    issuer: 'World TESOL Academy',
+    date: '4 December 2023',
+    isoDate: '2023-12-04',
+    type: 'Supporting letter for the 120-hour certificate, not a separate qualification',
+    status: 'The letter quotes certificate number WTA22278291.',
+    file: '/certificates/world-tesol-academy-recommendation.pdf',
+    size: '297 KB',
+    page: [595, 842],
+    alt: 'Letter of recommendation from World TESOL Academy supporting the 120-hour certificate, dated 4 December 2023',
+  },
+];
 
-export const professionalDevelopment = [
-  'Teacher development through practice and reflection',
-  'TESOL foundation in language-teaching principles and second-language acquisition',
-] as const;
+export interface QualificationRecord {
+  readonly title: string;
+  readonly issuer: string;
+  readonly date: string;
+  readonly document?: DocumentId;
+  readonly check?: { readonly label: string; readonly url: `https://${string}` };
+}
 
-export const leadershipActivities = [
-  'Organised classroom-based language activities',
-  'Led speaking-confidence sessions',
-  'Participated in school-wide cultural events',
-] as const;
+/** Every qualification as text. Two are held by their issuers without a document here. */
+export const qualifications: readonly QualificationRecord[] = [
+  {
+    title: 'EF SET English Certificate, C2 Proficient (75/100)',
+    issuer: 'EF SET',
+    date: '19 July 2025',
+    check: { label: 'Check with EF SET', url: 'https://cert.efset.org/en/3REsWB' },
+  },
+  {
+    title: '120-Hour TESOL/TEFL Certificate',
+    issuer: 'World TESOL Academy',
+    date: '29 November 2023',
+    document: 'tesol',
+  },
+  {
+    title: 'Teach English Now! Foundational Principles',
+    issuer: 'Arizona State University, through Coursera',
+    date: '28 January 2024',
+    document: 'principles',
+  },
+  {
+    title: 'Teach English Now! Theories of Second Language Acquisition',
+    issuer: 'Arizona State University, through Coursera',
+    date: '2 February 2024',
+    document: 'acquisition',
+  },
+  {
+    title: 'Team Management, Managerial Training',
+    issuer: 'Wrocławska Akademia Biznesu, through NAVOICA',
+    date: '17 April 2025',
+  },
+];
 
-export const skills = [
-  'Primary-school English',
-  'Early childhood English',
-  'Lesson planning',
-  'Curriculum delivery',
-  'Classroom management',
-  'Learner engagement',
-  'Speaking-focused delivery',
-  'Pronunciation support',
-  'Vocabulary development',
-  'Parent communication',
-  'Activity design',
-] as const;
-
-export const tools = ['Google Workspace', 'Canva', 'Zoom', 'LiveKid', 'LIBRUS'] as const;
+export const degree = {
+  title: 'B.Eng. Computer Science Engineering',
+  status: 'In progress',
+  expected: 'June 2027',
+  institution: 'VIZJA University, Warsaw',
+  formerly: 'Akademia Ekonomiczno-Humanistyczna w Warszawie',
+} as const;
 
 export const languages = [
-  {
-    language: 'English',
-    level: 'C2',
-    detail: 'EF SET Certified',
-  },
-  {
-    language: 'Arabic',
-    level: 'Native',
-    detail: 'Native speaker',
-  },
-  {
-    language: 'Polish',
-    level: 'A2',
-    detail: 'Basic communication',
-  },
-] as const satisfies readonly Language[];
-
-export const interests = [
-  'Language education',
-  'Public speaking',
-  'Cross-cultural communication',
+  { name: 'English', level: 'C2 Proficient', detail: 'EF SET, 75/100' },
+  { name: 'Arabic', level: 'Native' },
+  { name: 'Polish', level: 'Conversational', detail: 'Everyday and workplace' },
 ] as const;
 
-export const referencesStatement = 'Professional references are available upon request.';
+export const tools = ['LIBRUS', 'LiveKid', 'Google Workspace', 'Canva', 'Zoom'] as const;

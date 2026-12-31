@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -11,7 +12,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CI: true
@@ -47,16 +48,16 @@ jobs:
       - name: Check content
         run: npm run check:content
 
-      - name: Check certificates
+      - name: Check certificates against the issued files
         run: npm run check:certificates
 
-      - name: Check introduction media
+      - name: Check the film is approved or absent
         run: npm run check:media
 
       - name: Build static site
         run: npm run build
 
-      - name: Check GitHub Pages artifact
+      - name: Check static export
         run: npm run check:pages
 
       - name: Install Playwright browsers

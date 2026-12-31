@@ -1,0 +1,88 @@
+.hero {
+  --stile: max(clamp(0.625rem, 2.6vw, 2.5rem), (100vw - 85rem) / 2);
+  overflow-x: clip;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: clamp(0.625rem, 1.4vw, 1.25rem);
+  min-height: min(calc(100svh - var(--cornice)), 60rem);
+  padding: clamp(1.5rem, 2.6vw, 2.5rem) var(--stile) 0;
+}
+.hero .skirting {
+  margin-inline: calc(var(--stile) * -1);
+}
+.hero-frieze {
+  min-height: clamp(5.5rem, 15svh, 14rem);
+}
+.hero-field {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-content: end;
+  padding: clamp(1.75rem, 4vw, 3.5rem) clamp(0.875rem, 3.2vw, 3.5rem) clamp(1.75rem, 4vw, 3.75rem);
+}
+.hero h1 {
+  grid-column: 1 / -1;
+  /* Both names have seven letters, so they pair on one line or stack as a block. */
+  font-size: min(12.1cqi, 13.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.024em;
+  text-indent: -0.03em;
+  white-space: nowrap;
+}
+.hero-role {
+  grid-column: 1 / 6;
+  margin-top: clamp(1.75rem, 4.6cqi, 4.25rem);
+  font: 400 clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem) / 1.22 var(--display);
+}
+.hero-text {
+  grid-column: 7 / -1;
+  max-width: 35rem;
+  margin-top: clamp(1.875rem, 4.8cqi, 4.5rem);
+  font-size: var(--size-lead);
+  line-height: 1.55;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.75rem;
+  font-size: var(--size-body);
+}
+.hero-actions a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+@media (max-width: 47.99rem) {
+  .hero h1 {
+    font-size: min(21.4cqi, 9rem);
+    line-height: 0.9;
+  }
+  .hero h1 span {
+    display: block;
+  }
+  .hero-role,
+  .hero-text {
+    grid-column: 1 / -1;
+  }
+  .hero-text {
+    margin-top: 1.25rem;
+  }
+}
+/* Landscape phones: the name keeps one line and the frieze gives way. */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  .hero-frieze {
+    display: none;
+  }
+  .hero {
+    grid-template-rows: 1fr auto;
+  }
+  .hero h1 {
+    font-size: 12.1cqi;
+  }
+  .hero h1 span {
+    display: inline;
+  }
+}

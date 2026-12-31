@@ -1,6 +1,6 @@
 {
-  "name": "damon-keweisy-teacher-portfolio",
-  "version": "0.1.0",
+  "name": "mahmoud-keweisy-portfolio",
+  "version": "1.0.0",
   "private": true,
   "packageManager": "npm@11.19.0",
   "engines": {
@@ -10,8 +10,13 @@
   "scripts": {
     "clean": "node scripts/clean.mjs",
     "clean:types": "node scripts/clean.mjs --types",
-    "dev": "next dev",
-    "build": "next build",
+    "client": "node scripts/client.mjs",
+    "predev": "npm run client",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "npm run client && next build && node scripts/finalise.mjs",
+    "build:release": "SITE_RELEASE=approved npm run build",
+    "preview": "node scripts/serve.mjs",
+    "review": "node scripts/review.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "npm run clean:types && next typegen && tsc --noEmit --incremental false",
     "format": "prettier --write .",
@@ -20,34 +25,35 @@
     "check:certificates": "node scripts/check-certificates.mjs",
     "check:media": "node scripts/check-media.mjs",
     "check:pages": "node scripts/check-pages.mjs",
-    "sync:pdf-assets": "node scripts/sync-pdf-assets.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "materials": "node scripts/materials.mjs",
+    "logos": "node scripts/logos.mjs",
+    "previews": "node scripts/previews.mjs",
+    "identity": "node scripts/identity.mjs"
   },
   "dependencies": {
-    "motion": "13.1.1",
-    "next": "16.3.3",
-    "pdfjs-dist": "6.2.108",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "next": "16.5.3",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.62.1",
-    "@tailwindcss/postcss": "4.3.3",
     "@types/node": "24.13.3",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",
-    "eslint": "10.9.1",
-    "eslint-config-next": "16.3.3",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "10.1.8",
-    "postcss": "8.5.26",
+    "pdfjs-dist": "6.5.438",
     "prettier": "3.9.6",
-    "prettier-plugin-tailwindcss": "0.8.1",
-    "tailwindcss": "4.3.3",
+    "sharp": "0.35.6",
     "typescript": "6.0.3"
   },
   "allowScripts": {
     "fsevents@2.3.2": true,
-    "unrs-resolver@1.12.2": true
+    "unrs-resolver@1.12.2": true,
+    "esbuild@0.28.2": false
   }
 }

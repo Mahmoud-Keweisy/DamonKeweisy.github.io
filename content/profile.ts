@@ -1,72 +1,19 @@
-export interface ContactDetails {
-  readonly email: string;
-  readonly phone: string;
-  readonly linkedIn: {
-    readonly label: string;
-    readonly url: string;
-  };
-}
-
-export interface TeacherProfile {
-  readonly name: string;
-  readonly role: string;
-  readonly professionalFocus: string;
-  readonly location: {
-    readonly city: string;
-    readonly country: string;
-    readonly label: string;
-  };
-  readonly contact: ContactDetails;
-  readonly introduction: string;
-  readonly seoDescription: string;
-  readonly learnerGroups: readonly string[];
-  readonly lessonMethods: readonly string[];
-  readonly teachingPriorities: readonly string[];
-  readonly adaptationFactors: readonly string[];
-}
-
 export const profile = {
-  name: 'Damon Keweisy',
+  name: 'Mahmoud Keweisy',
+  givenName: 'Mahmoud',
+  familyName: 'Keweisy',
   role: 'English Teacher',
-  professionalFocus: 'British English | RP Pronunciation | Communication',
-  location: {
-    city: 'Warsaw',
-    country: 'Poland',
-    label: 'Warsaw, Poland',
-  },
-  contact: {
-    email: 'DamonKeweisy@gmail.com',
-    phone: '+48 729 403 156',
-    linkedIn: {
-      label: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/mahmoudkeweisy',
-    },
-  },
+  phase: 'Primary and Early Years',
+  city: 'Warsaw',
+  country: 'Poland',
   introduction:
-    'Damon teaches preschool and primary-school learners through structured, age-appropriate lessons that create regular opportunities to speak and use English.',
-  seoDescription:
-    'English teacher in Warsaw specialising in British English, RP pronunciation and practical communication for preschool and primary-school learners.',
-  learnerGroups: ['Preschool learners', 'Primary-school learners'],
-  lessonMethods: [
-    'Speaking practice',
-    'Games',
-    'Storytelling',
-    'Repetition',
-    'Guided practice',
-    'Consistent lesson routines',
-  ],
-  teachingPriorities: [
-    'Clear pronunciation',
-    'Communication',
-    'Vocabulary development',
-    'Frequent opportunities to speak',
-  ],
-  adaptationFactors: [
-    'Learner level',
-    'Learner pace',
-    'Developmental needs',
-    'Classroom situation',
-    'Participation',
-    'Learner preferences',
-  ],
-} as const satisfies TeacherProfile;
+    'Mahmoud teaches English to preschool and primary-school children in Warsaw. He has three years of classroom experience, and his lessons use games, storytelling and clear routines to get children speaking.',
+  description:
+    'Mahmoud Keweisy is an English teacher in Warsaw with three years of preschool and primary-school experience, a 120-hour TESOL/TEFL certificate and C2 English.',
+  availability:
+    'Mahmoud is open to English teaching posts in schools, including international and British-curriculum schools.',
+  references: 'Professional references are available on request.',
+  email: 'Mahmoudkeweisy@gmail.com',
+  phone: '+48 729 403 156',
+  linkedIn: 'https://www.linkedin.com/in/mahmoudkeweisy/',
+} as const;

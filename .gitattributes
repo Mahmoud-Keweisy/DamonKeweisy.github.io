@@ -1,2 +1,4 @@
-# Keep the synchronised pdfjs-dist licence text byte-for-byte upstream.
-public/pdfjs/standard_fonts/LICENSE_LIBERATION -whitespace
+# The issuers' certificates must stay byte for byte as issued.
+*.pdf binary
+# Its checksum is compared too.
+*.vtt -text

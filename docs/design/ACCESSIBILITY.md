@@ -1,80 +1,23 @@
 # Accessibility
 
-## Standard
+The target is WCAG 2.2 AA. Automated checks find only some faults, so record manual checks separately and do not claim conformance from a score.
 
-Target WCAG 2.2 Level AA. This is a delivery target, not a claim of conformance.
-Use semantic HTML and test with more than one input method before describing the
-site as accessible.
+## Built in
 
-Set the document language to `en-GB` because public copy uses UK English.
+- One main heading, labelled landmarks, a skip link, and tables for tabular facts. The dates that the planner shows are also written out for each school.
+- The page reads and works without scripts. Each frame is then a link to its PDF.
+- The viewer is a native dialog: focus moves in, stays in, and returns to the frame that opened it. Status changes are announced.
+- Which side leads each lesson stage is stated in text as well as shown by light.
+- Text on the lit wall keeps its contrast at the brightest point of the light.
+- The film never starts by itself. Its words appear as he speaks, the full text is on the page for everyone, and the file has captions. Position, mute and full screen all work from the keyboard.
+- Zoom buttons, arrow keys and a Fit button are alternatives to pinching and dragging.
 
-## Structure and reading
+## Tested by `npm run test:e2e`
 
-- Provide one descriptive page-level heading and a logical heading hierarchy.
-- Use landmarks for header, navigation, main content and footer.
-- Keep DOM order meaningful without CSS and align it with visual reading order.
-- Use lists for true lists and ordered lists for teaching sequences.
-- Expand abbreviations such as RP or TESOL where first-use context requires it.
-- Keep paragraphs readable and do not rely on colour, position or shape alone to
-  communicate meaning.
+axe on desktop, phone and the open viewer; keyboard use and focus; 200% text and wide spacing; every width from 320 to 1920 pixels and four landscape sizes; target size; reduced motion; no scripts; the film playing, stopping and failing to load.
 
-## Keyboard and focus
+## Check by hand after a design change
 
-- Every interactive element must work with a keyboard.
-- Provide a visible, high-contrast focus indicator that is not clipped.
-- Include a skip link and test its focus destination.
-- Avoid positive `tabindex`, unexpected focus movement and focus traps.
-- When a menu, dialog or disclosure closes, return focus logically.
-
-## Colour, text and reflow
-
-- Meet WCAG AA contrast for text, controls, states and focus indicators.
-- Test at 200% browser zoom and 400% text/reflow conditions.
-- Support a viewport width of 320 CSS pixels without loss of content or
-  functionality.
-- Do not disable text zoom, selection or user colour preferences.
-- Maintain useful spacing when a user overrides line, word and paragraph
-  spacing.
-
-## Media
-
-- Do not autoplay the teacher-introduction video.
-- Provide synchronised, accurate captions and an accessible transcript or
-  equivalent text presentation before publication.
-- Keep native playback controls keyboard-accessible and visible at all supported
-  widths.
-- Write alt text for meaningful images based on their purpose, not their file
-  name. Use empty alt text for purely decorative images.
-- Confirm consent and privacy before publishing identifiable learner media; alt
-  text must not reveal private details.
-
-## Controls and links
-
-- Aim for at least 44 by 44 CSS pixels for primary touch targets, with sufficient
-  spacing between smaller inline links.
-- Give email, telephone and LinkedIn links distinct, descriptive text.
-- Do not communicate external-link behaviour by icon alone.
-- Error, success and status messages must be programmatically associated with
-  the action or field they describe.
-
-## Motion
-
-- Honour `prefers-reduced-motion` and remove non-essential movement.
-- Avoid flashes, rapid parallax and large motion tied directly to scrolling.
-- Ensure content remains available if animation fails or is disabled.
-
-## Verification
-
-For substantial interface work, verify:
-
-1. keyboard-only reading and operation;
-2. visible focus and skip-link behaviour;
-3. automated accessibility checks with no unexplained serious violations;
-4. narrow-width reflow and zoom;
-5. contrast of all semantic states;
-6. captions, transcript, poster and controls for video;
-7. reduced-motion behaviour;
-8. a screen-reader smoke test of landmarks, headings, links and media labels.
-
-Record failures and manual limitations; automated checks alone are not
-conformance evidence.
+- Contrast over the brightest daylight, and the page in forced colours.
+- VoiceOver on a Mac and an iPhone, TalkBack on Android. **Not yet done.**
+- A real phone and tablet. Browser emulation is not a device test. **Not yet done.**

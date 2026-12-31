@@ -1,0 +1,213 @@
+/* One A4 page: the professional overview, without the room around it. */
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --ivory: #14110d;
+    --parchment: #3c342a;
+    --rule: #b8ae9d;
+    --size-body: 8.6pt;
+    --size-small: 8.2pt;
+    --size-lead: 9.4pt;
+    --size-title: 13pt;
+    --size-heading: 11pt;
+    --section: 0pt;
+  }
+  html,
+  body,
+  .wall,
+  .desk,
+  .quiet,
+  .wainscot,
+  .post,
+  .card {
+    background: none !important;
+    box-shadow: none;
+    color: #14110d;
+  }
+  body {
+    line-height: 1.38;
+  }
+  .skip-link,
+  .cornice,
+  .daylight,
+  .hero-frieze,
+  .hero-actions,
+  .gallery > .section-heading,
+  #experience .section-heading > p,
+  .skirting,
+  .picture-rail,
+  .dado-rail,
+  .gallery-field,
+  .statement,
+  .film,
+  .method,
+  .lessons,
+  .planner-month,
+  .planner-year,
+  .plate,
+  .post-open,
+  .post-length,
+  .other-post img,
+  .viewer,
+  .colophon,
+  .post-years,
+  .degree .aside,
+  .wainscot :is(td, th):nth-child(4) {
+    display: none !important;
+  }
+  .page {
+    width: 100% !important;
+  }
+  .panel {
+    border: 0;
+    padding: 0 !important;
+  }
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .hero-field {
+    display: block;
+    container-type: normal;
+  }
+  .hero h1 {
+    color: inherit;
+    font-size: 27pt;
+    text-indent: 0;
+  }
+  .hero h1 span {
+    display: inline;
+  }
+  .hero-role {
+    margin-top: 5pt;
+    font-size: 12pt;
+  }
+  .hero-role br {
+    display: none;
+  }
+  .hero-text {
+    max-width: none;
+    margin-top: 6pt;
+  }
+  h2,
+  .wainscot caption {
+    margin-top: 11pt;
+    padding: 0 0 3pt;
+    font-size: 13pt;
+  }
+  .planner,
+  .other-post,
+  .other-post > div {
+    display: block;
+    margin-top: 0;
+  }
+  .post,
+  .other-post {
+    display: block;
+    margin: 0;
+    padding: 5pt 0 !important;
+    border: 0;
+    border-top: 0.75pt solid var(--rule);
+    break-inside: avoid;
+  }
+  .post::before {
+    display: none;
+  }
+  .post-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10pt;
+    align-items: baseline;
+    margin: 0;
+  }
+  .post-facts h3 {
+    margin: 0;
+  }
+  .post-facts p:not(.post-period, .post-length)::after {
+    content: ',';
+  }
+  .post-period {
+    margin: 0;
+  }
+  .post-duties {
+    display: block;
+    margin: 0;
+    padding: 1pt 0 0 13pt;
+    list-style: disc;
+  }
+  .wainscot {
+    padding: 0;
+  }
+  .wainscot :is(td, tbody th, thead th) {
+    padding: 2.5pt 8pt 2.5pt 0;
+  }
+  .education {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24pt;
+    margin: 0;
+    padding: 0;
+  }
+  .education h2 {
+    grid-column: 1 / -1;
+  }
+  .degree,
+  .languages {
+    grid-column: auto;
+  }
+  .degree h3 {
+    margin: 0;
+  }
+  .degree .tools {
+    margin: 5pt 0 0;
+    font-size: 10pt;
+  }
+  .degree p {
+    margin: 0;
+  }
+  .languages {
+    margin: 0;
+  }
+  .languages > div {
+    padding-block: 2.5pt;
+  }
+  .languages dt {
+    font-size: 10pt;
+  }
+  .languages dd span {
+    display: inline;
+    margin-left: 6pt;
+  }
+  .contact {
+    padding: 0;
+  }
+  .card {
+    max-width: none;
+    padding: 0;
+  }
+  .card h2 + p {
+    margin: 0;
+    font-size: inherit;
+  }
+  .card p {
+    max-width: none;
+  }
+  .card address {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2pt 10pt;
+    margin-block: 4pt;
+    white-space: nowrap;
+  }
+  .card-email {
+    font: inherit;
+  }
+  .card address a[href^='https']::after {
+    content: ' (linkedin.com/in/mahmoudkeweisy)';
+  }
+}

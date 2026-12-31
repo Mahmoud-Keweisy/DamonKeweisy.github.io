@@ -1,0 +1,43 @@
+:root {
+  /* Grounds */
+  --wall: #1c2c23;
+  --wall-shade: #15211a;
+  --quiet: #121713;
+  --desk: #211913;
+  --paper: #e8dfcc;
+
+  /* Text */
+  --ivory: #f0e8d8;
+  --parchment: #cbc1ae;
+  --ink: #221c14;
+  --ink-soft: #564a3a;
+
+  /* Accents: brass is for hardware, focus and links in use, never for surfaces */
+  --brass: #bda06a;
+  --margin-line: #844332;
+  --rule: rgb(240 232 216 / 0.17);
+  --sun: 255 240 204;
+
+  /* Type */
+  --display: var(--font-display), 'Times New Roman', serif;
+  --sans: var(--font-text), system-ui, sans-serif;
+  --size-title: clamp(2.375rem, 1.6rem + 3vw, 4.25rem);
+  --size-heading: clamp(1.5rem, 1.28rem + 0.95vw, 2.125rem);
+  --size-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --size-body: 1.0625rem;
+  --size-small: 0.9375rem;
+
+  /* Space */
+  --edge: clamp(1.25rem, 5.6vw, 6rem);
+  --page: 84rem;
+  --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  --cornice: 4rem;
+
+  /* Motion: weight and settle, no bounce */
+  --settle: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --brief: 180ms;
+  --slow: 520ms;
+
+  color-scheme: dark;
+}

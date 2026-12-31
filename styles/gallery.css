@@ -1,0 +1,544 @@
+.gallery > .section-heading {
+  padding-block: var(--section) clamp(2rem, 4vw, 3.5rem);
+}
+/* Evening in the gallery. The wall is dark and every frame has its own picture lamp. */
+.gallery-field {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(rgb(4 7 5 / 0.58), rgb(4 7 5 / 0.3) 30%, rgb(4 7 5 / 0.42));
+}
+/* The eye follows the pointer, and the middle of the window as the page scrolls, so the frames
+   show their sides as they would to someone walking past. */
+@property --eye {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@keyframes eye-level {
+  from {
+    --eye: -50vh;
+  }
+  to {
+    --eye: calc(100% + 50vh);
+  }
+}
+.gallery-hang {
+  --hang: clamp(5rem, 8.5vw, 8rem);
+  display: grid;
+  grid-template-columns: 6.1fr 3fr 3.6fr;
+  grid-template-rows: auto auto;
+  column-gap: clamp(2.75rem, 5.4vw, 5.5rem);
+  padding-bottom: clamp(4rem, 7vw, 7rem);
+}
+
+.hang {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding-top: var(--hang);
+}
+.box,
+.sides,
+.ends,
+.lamp {
+  transform-style: preserve-3d;
+}
+/* Two hooks bite the rail, two wires run down behind the frame. */
+.hang::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -0.375rem calc(14% - 0.3125rem) auto;
+  height: 1.375rem;
+  background:
+    linear-gradient(90deg, #6e5a31, #e2c88f 38%, #a88a50 60%, #57451f) 0 0 / 0.625rem 100% no-repeat,
+    linear-gradient(90deg, #6e5a31, #e2c88f 38%, #a88a50 60%, #57451f) 100% 0 / 0.625rem 100%
+      no-repeat;
+  filter: drop-shadow(3px 4px 2px rgb(0 0 0 / 0.6));
+}
+.hook {
+  position: relative;
+}
+.hook::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 4px);
+  inset-inline: 14%;
+  height: 60rem;
+  border: solid #8d7647;
+  border-width: 0 1px;
+  filter: drop-shadow(3px 4px 1px rgb(0 0 0 / 0.5));
+}
+.hang-tesol,
+.hang-letter {
+  grid-row: 1 / 3;
+  justify-content: center;
+}
+.hang-principles,
+.hang-acquisition {
+  grid-column: 3;
+}
+.hang-acquisition {
+  --hang: 5rem;
+}
+.hang-acquisition::before,
+.hang-acquisition .hook::before {
+  display: none;
+}
+
+/* The frame is a box: four sides, a moulding in front, and the mount and glass set into it.
+   Each has a 3D space of its own, because Chrome cuts up planes that share one. --across is
+   where the middle of the page falls, measured in widths of this frame. */
+.frame {
+  --bar: clamp(1.0625rem, 1.8vw, 1.6875rem);
+  --deep: clamp(1.375rem, 2.5vw, 2.375rem);
+  position: relative;
+  display: block;
+  perspective: 1250px;
+  perspective-origin: calc(var(--across, 50%) + var(--px) * 30vw)
+    calc(var(--eye) + var(--py) * 11rem);
+}
+.hang-tesol {
+  --across: 118%;
+}
+.hang-letter {
+  --across: 8%;
+}
+.hang-principles,
+.hang-acquisition {
+  --across: -100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .frame {
+      animation: eye-level linear both;
+      animation-timeline: view();
+    }
+  }
+}
+.box {
+  position: relative;
+  display: block;
+  padding: var(--bar);
+  transition: transform var(--slow) var(--settle);
+}
+.box > span:not(.mount) {
+  position: absolute;
+}
+.sides,
+.ends,
+.moulding {
+  inset: 0;
+}
+/* The shadow stays on the wall, soft on every side, and drops away when a frame is lifted. */
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 1.125rem;
+  background: rgb(0 0 0 / 0.8);
+  box-shadow:
+    0 0 1rem 1rem rgb(0 0 0 / 0.8),
+    0 1.5rem 1.75rem 0.75rem rgb(0 0 0 / 0.6),
+    0 3.25rem 3rem 0 rgb(0 0 0 / 0.6);
+  transition: transform var(--slow) var(--settle);
+}
+.sides::before,
+.sides::after,
+.ends::before,
+.ends::after {
+  content: '';
+  position: absolute;
+}
+.sides::before,
+.sides::after {
+  inset-block: 0;
+  width: var(--deep);
+  background: linear-gradient(#5a3a25, #3a2418 34%, #1c110a);
+}
+.sides::before {
+  left: 0;
+  transform: rotateY(-90deg);
+  transform-origin: left;
+}
+.sides::after {
+  right: 0;
+  transform: rotateY(90deg);
+  transform-origin: right;
+}
+.ends::before,
+.ends::after {
+  inset-inline: 0;
+  height: var(--deep);
+}
+.ends::before {
+  top: 0;
+  background: radial-gradient(60% 200% at 50% 100%, #b98455, #7a5033 45%, #42291a);
+  transform: rotateX(90deg);
+  transform-origin: top;
+}
+.ends::after {
+  bottom: 0;
+  background: #150d08;
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+}
+.moulding {
+  border: var(--bar) solid #3a2619;
+  border-image: url('../assets/materials/frame.webp') 60 / var(--bar);
+  transform: translateZ(var(--deep));
+}
+.frame:focus-visible {
+  outline: none;
+}
+.frame:focus-visible .moulding {
+  outline: 2px solid var(--brass);
+  outline-offset: 6px;
+}
+.mount {
+  --under: calc(var(--bar) * 0.5);
+  position: relative;
+  display: block;
+  margin: calc(var(--under) * -1);
+  padding: calc(clamp(0.875rem, 1.9vw, 1.875rem) + var(--under));
+  background: #ddd3bf;
+  /* Walnut behind the moulding, for browsers that draw 3D without a graphics card and drop parts. */
+  box-shadow: 0 0 0 var(--under) #38241a;
+  transform: translateZ(calc(var(--deep) - 0.875rem));
+}
+.hang-tesol .mount {
+  padding: calc(clamp(1rem, 2.7vw, 2.625rem) + var(--under));
+}
+/* Lamplight on the paper: warm and bright at the top, thinner towards the corners. The moulding
+   shades the first few millimetres. */
+.mount::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 46% at 50% 0, rgb(255 206 128 / 0.2), transparent),
+    radial-gradient(
+      115% 128% at 50% -14%,
+      transparent 34%,
+      rgb(38 22 6 / 0.2) 62%,
+      rgb(20 11 2 / 0.56)
+    );
+  box-shadow:
+    inset 0 calc(var(--under) + 0.75rem) 0.75rem -0.25rem rgb(18 10 2 / 0.6),
+    inset 0 0 0.75rem calc(var(--under) + 0.125rem) rgb(18 10 2 / 0.4);
+}
+/* The mount is cut at 45 degrees, so its core shows as a pale line around the paper. */
+.mount img {
+  width: 100%;
+  background: #fff;
+  outline: 3px solid #f8f4ea;
+  box-shadow:
+    0 0 0 4px #b3a78f,
+    0 0 0 5px rgb(60 44 20 / 0.25);
+}
+/* Glass: the lamp mirrored along the top, two panes of the room sliding across, a bright edge. */
+.glass {
+  inset: calc(var(--bar) * 0.86);
+  background:
+    radial-gradient(
+      36% 7% at calc(50% - var(--px) * 14%) 3.5%,
+      rgb(255 240 212 / 0.72),
+      rgb(255 214 150 / 0.22) 55%,
+      transparent
+    ),
+    linear-gradient(
+        112deg,
+        transparent 33%,
+        rgb(255 255 255 / 0.3) 33.2%,
+        rgb(255 255 255 / 0.1) 43%,
+        transparent 43.2%,
+        transparent 45.4%,
+        rgb(255 255 255 / 0.17) 45.6%,
+        rgb(255 255 255 / 0.05) 50%,
+        transparent 50.2%
+      )
+      calc(62% - var(--px) * 38%) 0 / 230% 100%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 246 226 / 0.75),
+    inset 1px 0 0 rgb(214 240 226 / 0.35),
+    inset -1px 0 0 rgb(214 240 226 / 0.35),
+    inset 0 -1px 0 rgb(214 240 226 / 0.2);
+  transform: translateZ(calc(var(--deep) - 0.25rem));
+}
+
+/* A brass picture lamp on two arms, turned down onto the certificate. */
+.lamp {
+  --tube: clamp(0.8125rem, 1.15vw, 1.0625rem);
+  inset: auto auto calc(100% + 0.625rem) 50%;
+  width: clamp(6rem, 46%, 14rem);
+  height: var(--tube);
+  border-radius: 0.1875rem / 45%;
+  background:
+    linear-gradient(90deg, rgb(20 12 0 / 0.75), transparent 5% 95%, rgb(20 12 0 / 0.75)),
+    linear-gradient(
+      90deg,
+      transparent 6%,
+      rgb(40 26 4 / 0.7) 6.4% 7%,
+      transparent 7.4% 92.6%,
+      rgb(40 26 4 / 0.7) 93% 93.6%,
+      transparent 94%
+    ),
+    linear-gradient(
+      #4a3917,
+      #97793d 12%,
+      #fff0c4 24%,
+      #d9b873 34%,
+      #94743a 56%,
+      #523f1b 78%,
+      #7d6029 86%,
+      #ffe3a4 97%
+    );
+  transform: translate3d(-50%, 0, calc(var(--deep) + 2.25rem));
+}
+.lamp::before {
+  content: '';
+  position: absolute;
+  inset: 50% 24% auto;
+  height: 3.75rem;
+  background:
+    linear-gradient(90deg, #5f4a20, #f0d79c 40%, #8d6f38 70%, #453413) 0 0 / 0.3125rem 100%
+      no-repeat,
+    linear-gradient(90deg, #5f4a20, #f0d79c 40%, #8d6f38 70%, #453413) 100% 0 / 0.3125rem 100%
+      no-repeat;
+  /* The arms lean back from the lamp to the top of the frame. */
+  transform: translateZ(-1px) rotateX(-70deg);
+  transform-origin: top;
+}
+/* The lit slot under the tube and the glare that spills onto the top of the frame. */
+.lamp::after {
+  content: '';
+  position: absolute;
+  inset: 82% -16% auto;
+  height: 5.5rem;
+  background:
+    radial-gradient(38% 5% at 50% 0, #fff7e2, rgb(255 226 164 / 0.9) 60%, transparent),
+    radial-gradient(
+      50% 100% at 50% 0,
+      rgb(255 218 150 / 0.62),
+      rgb(255 200 118 / 0.18) 48%,
+      transparent
+    );
+}
+.pool {
+  position: absolute;
+  z-index: -1;
+  inset: -7rem -58% -62%;
+  background: url('../assets/materials/pool.avif') 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.hang-letter .pool {
+  inset-inline: -95%;
+}
+
+/* The lamps come on one after another as the wall comes into view. */
+.pool,
+.lamp::after,
+.moulding::after {
+  transition: opacity 900ms cubic-bezier(0.3, 0, 0.2, 1) var(--wait, 0ms);
+}
+.moulding::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--bar) * -1);
+  background: rgb(6 9 7 / 0.68);
+  opacity: 0;
+}
+.hang-letter {
+  --wait: 260ms;
+}
+.hang-principles {
+  --wait: 520ms;
+}
+.hang-acquisition {
+  --wait: 780ms;
+}
+[data-unlit] :is(.pool, .lamp::after) {
+  opacity: 0;
+}
+[data-unlit] .moulding::after {
+  opacity: 1;
+}
+[data-unlit] * {
+  --wait: 0ms !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .frame:hover::before {
+    transform: translateY(1.125rem);
+  }
+  .frame:hover .box {
+    transform: translateZ(2.5rem) rotateX(calc(var(--py) * -5deg)) rotateY(calc(var(--px) * 7deg));
+  }
+}
+.hang figcaption {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.25rem;
+  color: var(--ivory);
+  font-size: var(--size-small);
+  line-height: 1.45;
+}
+.hang figcaption strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font: 400 1.25rem / 1.2 var(--display);
+  text-wrap: balance;
+}
+.hang-tesol figcaption strong {
+  font-size: 1.625rem;
+}
+.hang-principles figcaption,
+.hang-acquisition figcaption {
+  margin-top: 1.75rem;
+}
+
+.wainscot {
+  overflow-x: clip;
+  padding-block: clamp(1.5rem, 2.6vw, 2.5rem);
+  background-color: var(--wall-shade);
+}
+.wainscot .page {
+  width: min(100% - 2 * clamp(0.625rem, 2.6vw, 2.5rem), 85rem);
+}
+.wainscot .panel {
+  padding: clamp(1rem, 2.4vw, 2.25rem) clamp(0.75rem, 2.6vw, 2.75rem);
+}
+.wainscot caption {
+  padding-bottom: 1.25rem;
+  font: 400 var(--size-heading) / 1.2 var(--display);
+  text-align: left;
+}
+.wainscot thead th {
+  padding-bottom: 0.625rem;
+  color: var(--parchment);
+  font-size: var(--size-small);
+}
+.wainscot tbody tr {
+  border-top: 1px solid var(--rule);
+}
+.wainscot :is(td, tbody th) {
+  padding: 0.8125rem var(--gap) 0.8125rem 0;
+  vertical-align: baseline;
+}
+.wainscot tbody td {
+  color: var(--parchment);
+}
+.wainscot td:is(:nth-child(3), :nth-child(4)) {
+  white-space: nowrap;
+}
+.wainscot td a {
+  color: var(--ivory);
+}
+
+/* Tablet: a compact wall. The certificate and its letter share the first row. */
+@media (max-width: 67.99rem) {
+  .gallery-hang {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: none;
+    column-gap: clamp(1.75rem, 4vw, 3rem);
+    row-gap: 2.5rem;
+  }
+  .hang-tesol {
+    --across: 77%;
+    grid-area: auto / span 4;
+    justify-content: start;
+  }
+  .hang-letter {
+    --across: -65%;
+    grid-area: auto / span 2;
+    justify-content: start;
+  }
+  .hang-principles,
+  .hang-acquisition {
+    --hang: 3.5rem;
+    --across: 107%;
+    grid-column: span 3;
+  }
+  .hang-acquisition {
+    --across: -7%;
+  }
+  .hang-principles::before,
+  .hang-principles .hook::before {
+    display: none;
+  }
+}
+/* Large phones: the certificate leads, the letter sits beside its caption, the courses pair. */
+@media (max-width: 43.99rem) {
+  .hang-tesol {
+    --across: 50%;
+    grid-column: 1 / -1;
+  }
+  .hang-letter {
+    --hang: 3.5rem;
+    --across: 120%;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 5fr 6fr;
+    gap: 1.5rem;
+    align-items: end;
+  }
+  .hang-letter::before,
+  .hang-letter .hook::before {
+    display: none;
+  }
+  .hang-letter figcaption {
+    margin: 0 0 0.25rem;
+  }
+  .wainscot thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .wainscot :is(tbody, tr, td, tbody th) {
+    display: block;
+  }
+  .wainscot tbody tr {
+    padding-block: 1rem;
+  }
+  .wainscot :is(td, tbody th) {
+    padding: 0.125rem 0;
+  }
+  .wainscot td:is(:nth-child(2), :nth-child(3)) {
+    display: inline;
+    white-space: normal;
+  }
+  .wainscot td:nth-child(2)::after {
+    content: ',\00a0';
+  }
+  .wainscot td a {
+    display: inline-block;
+    padding-block: 0.625rem;
+  }
+}
+/* Narrow phones: one document at a time, large enough to recognise. */
+@media (max-width: 33.99rem) {
+  .hang-principles,
+  .hang-acquisition {
+    --across: 50%;
+    grid-column: 1 / -1;
+  }
+  .hang-acquisition {
+    padding-left: 0;
+  }
+  .hang-letter {
+    grid-template-columns: 7fr 11fr;
+    gap: 1.125rem;
+  }
+}
+@media (forced-colors: active) {
+  .moulding {
+    border: 2px solid LinkText;
+    border-image: none;
+  }
+  :is(.glass, .pool, .lamp) {
+    display: none;
+  }
+}

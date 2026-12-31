@@ -1,16 +1,16 @@
 name: Deploy to GitHub Pages
 
+# Started by hand only. See docs/DEPLOYMENT.md before the first run.
 on:
-  workflow_run:
-    workflows: [CI]
-    branches: [main]
-    types: [completed]
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: Mahmoud has approved this version. Type "publish" to release it.
+        required: true
+        type: string
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -22,17 +22,20 @@ env:
 
 jobs:
   build:
-    name: Build deployment artifact
-    if: >-
-      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    name: Build and check
+    if: inputs.confirm == 'publish' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read
+    env:
+      SITE_RELEASE: approved
     steps:
-      - name: Checkout verified revision
+      - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -40,11 +43,22 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      - name: Read the Pages address
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Use the Pages address
+        env:
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          echo "SITE_ORIGIN=${ORIGIN/#http:/https:}" >> "$GITHUB_ENV"
+          echo "SITE_BASE_PATH=$BASE_PATH" >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify manual deployment
-        if: github.event_name == 'workflow_dispatch'
+      - name: Check source
         run: |
           npm run check:format
           npm run lint
@@ -53,37 +67,33 @@ jobs:
           npm run check:certificates
           npm run check:media
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Build and check export
+        run: |
+          npm run build
+          npm run check:pages
 
-      - name: Build static site
-        run: npm run build
+      - name: Test in three browsers
+        run: |
+          npx playwright install --with-deps chromium firefox webkit
+          npm run test:e2e
 
-      - name: Check GitHub Pages artifact
-        run: npm run check:pages
-
-      - name: Install Playwright browsers for manual deployment
-        if: github.event_name == 'workflow_dispatch'
-        run: npx playwright install --with-deps chromium firefox webkit
-
-      - name: Test manual deployment
-        if: github.event_name == 'workflow_dispatch'
-        run: npm run test:e2e
-
-      - name: Upload Pages artifact
+      - name: Upload the tested build
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ./out
 
   deploy:
-    name: Deploy
+    name: Publish
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Publish
         id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0

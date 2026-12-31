@@ -1,238 +1,108 @@
-export interface TeachingApproach {
-  readonly summary: string;
-  readonly values: readonly string[];
-  readonly process: readonly {
-    readonly step: number;
-    readonly title: string;
-    readonly description: string;
-  }[];
-  readonly typicalLesson: readonly {
-    readonly step: number;
-    readonly title: string;
-  }[];
-  readonly activityTypes: readonly string[];
+export type Lead = 'teacher' | 'children' | 'both';
+
+export interface Stage {
+  readonly name: string;
+  readonly teacher: string;
+  readonly children: string;
+  readonly lead: Lead;
 }
 
-export interface TeachingFocus {
+/** The six documented stages of Mahmoud's lessons, set out as a lesson plan. */
+export const stages: readonly Stage[] = [
+  {
+    name: 'Clear objectives',
+    teacher: 'Sets one language focus and one communication focus to suit the age group.',
+    children: 'Hear what the lesson is about.',
+    lead: 'teacher',
+  },
+  {
+    name: 'Warm-up',
+    teacher: 'Opens with a familiar routine.',
+    children: 'Join in and recall the English they already know.',
+    lead: 'both',
+  },
+  {
+    name: 'Guided learning',
+    teacher: 'Models the new language clearly, then prompts.',
+    children: 'Repeat it with support.',
+    lead: 'teacher',
+  },
+  {
+    name: 'Active practice',
+    teacher: 'Runs a game, story, song, craft or themed activity.',
+    children: 'Practise the new language inside the activity.',
+    lead: 'children',
+  },
+  {
+    name: 'Communication',
+    teacher: 'Gives every child a structured turn to talk.',
+    children: 'Speak and respond in English.',
+    lead: 'children',
+  },
+  {
+    name: 'Feedback and reinforcement',
+    teacher: 'Corrects, repeats and praises, then adapts what comes next.',
+    children: 'Try the language again.',
+    lead: 'teacher',
+  },
+];
+
+export const lessonParts = [
+  ['objective', 'Objective'],
+  ['warmUp', 'Warm-up'],
+  ['input', 'New language'],
+  ['guidedPractice', 'Guided practice'],
+  ['activity', 'Activity'],
+  ['speaking', 'Speaking'],
+  ['feedback', 'Feedback'],
+  ['review', 'Review'],
+] as const;
+
+type LessonPart = (typeof lessonParts)[number][0];
+
+export type SampleLesson = {
   readonly title: string;
-  readonly description: string;
-}
+  readonly pupils: string;
+} & Readonly<Record<LessonPart, string>>;
 
-export interface LessonStage {
-  readonly step: number;
-  readonly title: string;
-  readonly description: string;
-}
+export const sampleNotice =
+  'These are illustrative sample frameworks based on Mahmoud’s documented teaching methods. They are not records of specific lessons previously taught.';
 
-export interface SampleLessonFramework {
-  readonly kind: 'sample-lesson-framework';
-  readonly historicalClaim: false;
-  readonly label: 'Sample framework';
-  readonly title: string;
-  readonly learnerGroup: string;
-  readonly objective: string;
-  readonly warmUp: string;
-  readonly input: string;
-  readonly guidedPractice: string;
-  readonly activeTask: string;
-  readonly communication: string;
-  readonly feedback: string;
-  readonly review: string;
-}
-
-export const teachingApproach = {
-  summary:
-    'Structured, age-appropriate lessons developed through guided learning, active practice and predictable routines. Speaking, pronunciation, communication and vocabulary grow together.',
-  values: [
-    'Students should use English during the lesson.',
-    'Instructions and language models should be clear.',
-    'Every learner should have opportunities to participate.',
-    'Confidence grows through practice.',
-    'Teaching should adapt to level, pace, developmental needs and the classroom situation.',
-  ],
-  process: [
-    {
-      step: 1,
-      title: 'Clear Objectives',
-      description: 'Set an age-appropriate language and communication focus for the lesson.',
-    },
-    {
-      step: 2,
-      title: 'Warm-up & Activation',
-      description: 'Use a familiar routine to invite participation and activate known language.',
-    },
-    {
-      step: 3,
-      title: 'Guided Learning',
-      description: 'Model language clearly and support learners through repetition and prompts.',
-    },
-    {
-      step: 4,
-      title: 'Active Practice',
-      description: 'Practise through games, storytelling, songs, crafts or themed activities.',
-    },
-    {
-      step: 5,
-      title: 'Communication',
-      description: 'Give learners structured opportunities to speak and respond in English.',
-    },
-    {
-      step: 6,
-      title: 'Feedback & Reinforcement',
-      description: 'Use correction, repetition and positive reinforcement, then adapt as needed.',
-    },
-  ],
-  typicalLesson: [
-    { step: 1, title: 'Warm-up' },
-    { step: 2, title: 'Presentation' },
-    { step: 3, title: 'Guided Practice' },
-    { step: 4, title: 'Interactive Activity' },
-    { step: 5, title: 'Speaking Practice' },
-    { step: 6, title: 'Feedback' },
-    { step: 7, title: 'Review' },
-  ],
-  activityTypes: [
-    'Storytelling',
-    'Speaking games',
-    'Vocabulary activities',
-    'Themed activities',
-    'Songs and rhymes',
-    'Craft and sensory activities',
-  ],
-} as const satisfies TeachingApproach;
-
-export const teachingFocus = [
+export const sampleLessons: readonly SampleLesson[] = [
   {
-    title: 'Speaking',
-    description: 'Active English use and growing speaking confidence.',
+    title: 'A story-led lesson',
+    pupils: 'Preschool',
+    objective: 'Recognise and use a small set of themed words through a story.',
+    warmUp: 'A familiar song or rhyme, then the words children already know.',
+    input: 'A short story that repeats the target words clearly.',
+    guidedPractice: 'Pauses for repeating, naming and simple answers.',
+    activity: 'The same words again in a speaking game, craft or sensory activity.',
+    speaking: 'Each child names, chooses or answers in English.',
+    feedback: 'Clear correction, repetition and praise, at the children’s pace.',
+    review: 'Back to the key words of the story for one last spoken answer.',
   },
   {
-    title: 'Pronunciation',
-    description: 'Clear models and natural RP pronunciation through repetition.',
+    title: 'A vocabulary and speaking lesson',
+    pupils: 'Primary school',
+    objective: 'Use target vocabulary in short spoken answers.',
+    warmUp: 'A quick speaking game with familiar words.',
+    input: 'Target vocabulary presented with clear meaning and pronunciation.',
+    guidedPractice: 'Accuracy built through repetition, prompts and guided answers.',
+    activity: 'A group game in which pupils recall and say the words.',
+    speaking: 'Short, structured exchanges that use the vocabulary.',
+    feedback: 'Key language corrected and reinforced, with support matched to level.',
+    review: 'Vocabulary recalled, then a short spoken check.',
   },
   {
-    title: 'Vocabulary',
-    description: 'Language developed through meaningful classroom contexts.',
+    title: 'A pronunciation lesson',
+    pupils: 'Primary school',
+    objective: 'Pronounce target words clearly and use them with others.',
+    warmUp: 'Listening and repeating with familiar vocabulary.',
+    input: 'Clear British English models of the target words.',
+    guidedPractice: 'Group repetition first, then supported individual answers.',
+    activity: 'A speaking game that joins pronunciation with recall.',
+    speaking: 'Structured turns using the target words with the group.',
+    feedback: 'Specific correction, repetition and praise.',
+    review: 'The target words once more, then a final speaking check.',
   },
-  {
-    title: 'Communication',
-    description: 'English as a practical communication tool.',
-  },
-  {
-    title: 'Learner engagement',
-    description: 'Activities matched to learner group and objective.',
-  },
-  {
-    title: 'Classroom structure',
-    description: 'Routines and structure that support participation.',
-  },
-] as const satisfies readonly TeachingFocus[];
-
-export const lessonStages = [
-  {
-    step: 1,
-    title: 'Warm-up',
-    description: 'Introduce the topic and activate previous knowledge.',
-  },
-  {
-    step: 2,
-    title: 'Presentation',
-    description: 'Introduce new vocabulary, language or concepts clearly.',
-  },
-  {
-    step: 3,
-    title: 'Guided practice',
-    description: 'Practise the target language with teacher support.',
-  },
-  {
-    step: 4,
-    title: 'Interactive activity',
-    description: 'Use English through a game, pair work, group activity or story.',
-  },
-  {
-    step: 5,
-    title: 'Speaking practice',
-    description: 'Use the target language actively in context.',
-  },
-  {
-    step: 6,
-    title: 'Feedback',
-    description: 'Correct appropriately, reinforce success and address common difficulties.',
-  },
-  {
-    step: 7,
-    title: 'Review',
-    description: 'Close with a short review or final reinforcement task.',
-  },
-] as const satisfies readonly LessonStage[];
-
-export const classroomPractice = {
-  management: {
-    title: 'Structure that supports learning',
-    description:
-      'Predictable routines and clear transitions support focused, respectful participation.',
-  },
-  adaptation: {
-    title: 'Teaching that responds',
-    description:
-      'Teaching adjusted to learner level, pace, developmental stage and classroom situation.',
-  },
-  pronunciation: {
-    title: 'British English in use',
-    description: 'RP pronunciation through listening, repetition and practical communication.',
-  },
-} as const;
-
-export const sampleFrameworkNotice =
-  'These are illustrative sample frameworks based on Damon’s documented teaching methods. They are not records of specific lessons previously taught.';
-
-export const sampleLessonFrameworks = [
-  {
-    kind: 'sample-lesson-framework',
-    historicalClaim: false,
-    label: 'Sample framework',
-    title: 'Young Learner Story-led Lesson',
-    learnerGroup: 'Preschool learners',
-    objective: 'Recognise and use a small set of themed English vocabulary through a story.',
-    warmUp: 'Begin with a familiar song or rhyme and recall known words from the theme.',
-    input:
-      'Tell a short, age-appropriate story using repeated target language and clear pronunciation.',
-    guidedPractice: 'Pause for supported repetition, naming and simple responses.',
-    activeTask: 'Revisit the target words through a speaking game, craft or sensory activity.',
-    communication: 'Prompt each learner to name, choose or respond using the target English.',
-    feedback:
-      'Use clear correction, repetition and positive reinforcement, adapting the pace as needed.',
-    review: 'Return to the key story language and invite a final spoken response.',
-  },
-  {
-    kind: 'sample-lesson-framework',
-    historicalClaim: false,
-    label: 'Sample framework',
-    title: 'Vocabulary + Speaking Lesson',
-    learnerGroup: 'Primary-school learners',
-    objective: 'Use target vocabulary in short spoken responses.',
-    warmUp: 'Activate familiar words with a quick speaking game.',
-    input: 'Present the target vocabulary with clear meaning and pronunciation.',
-    guidedPractice: 'Build accuracy through repetition, prompts and guided responses.',
-    activeTask: 'Use a group game that requires learners to recall and say the target words.',
-    communication: 'Guide learners to use the vocabulary in short, structured exchanges.',
-    feedback:
-      'Correct and reinforce key language while adapting support to learner level and pace.',
-    review: 'Recall the target vocabulary and finish with a short spoken check.',
-  },
-  {
-    kind: 'sample-lesson-framework',
-    historicalClaim: false,
-    label: 'Sample framework',
-    title: 'Pronunciation + Communication Lesson',
-    learnerGroup: 'Primary-school learners',
-    objective: 'Pronounce target words clearly and use them in short communication.',
-    warmUp: 'Activate familiar vocabulary through listening and repetition.',
-    input: 'Model clear British English and RP pronunciation for the target language.',
-    guidedPractice: 'Move from group repetition to supported individual responses.',
-    activeTask: 'Use a speaking game that combines pronunciation practice with recall.',
-    communication: 'Give learners structured opportunities to use the target words with the group.',
-    feedback: 'Use specific correction, repetition and positive reinforcement.',
-    review: 'Repeat the target language once more and complete a final communication check.',
-  },
-] as const satisfies readonly SampleLessonFramework[];
+];

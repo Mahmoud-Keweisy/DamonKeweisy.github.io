@@ -8,6 +8,10 @@
 next-env.d.ts
 *.tsbuildinfo
 
+# Copied or bundled by scripts/client.mjs
+/public/site.js
+/public/pdfjs/
+
 # Test artifacts
 /coverage/
 /playwright-report/
@@ -40,3 +44,6 @@ yarn-error.log*
 
 # Local certificates and keys
 *.pem
+
+# Private source material: never track or publish
+drive-download-*/

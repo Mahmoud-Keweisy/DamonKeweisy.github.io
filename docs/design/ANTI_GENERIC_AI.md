@@ -2,7 +2,7 @@
 
 ## Principle
 
-Recognizable patterns are not automatically bad. Unexamined repetition is. A
+Recognisable patterns are not automatically bad. Unexamined repetition is. A
 pattern belongs only when it expresses the product, content hierarchy, or user
 task better than a simpler alternative.
 
@@ -14,11 +14,11 @@ interest,” revise it.
 
 | Default pattern                           | Reject when                                                                                                        | Prefer instead                                                                                                              |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| Gradients, glow, glass, and ambient blobs | They decorate empty space, reduce contrast, or substitute for hierarchy                                            | Strong typography, restrained color roles, real imagery, texture tied to the subject, or intentional whitespace             |
+| Gradients, glow, glass, and ambient blobs | They decorate empty space, reduce contrast, or substitute for hierarchy                                            | Strong typography, restrained colour roles, real imagery, texture tied to the subject, or intentional whitespace            |
 | Rounded cards everywhere                  | Every paragraph, metric, or section receives the same floating container                                           | Use page structure, dividers, alignment, lists, tables, or typography; reserve a surface for a real grouping or interaction |
 | Arbitrary bento grid                      | Unequal tiles exist for novelty rather than information priority                                                   | Choose a layout from content relationships and reading order; let important items earn space                                |
 | Pills everywhere                          | Ordinary navigation, metadata, labels, and controls all become capsules                                            | Use plain text, links, compact labels, tabs, or conventional buttons appropriate to the role                                |
-| Centered generic SaaS hero                | The page opens with an eyebrow, huge vague claim, two CTAs, and a decorative product mockup regardless of audience | Lead with the strongest real proof, work sample, task, story, search, or product interaction; choose alignment from content |
+| Centred generic SaaS hero                 | The page opens with an eyebrow, huge vague claim, two CTAs, and a decorative product mockup regardless of audience | Lead with the strongest real proof, work sample, task, story, search, or product interaction; choose alignment from content |
 | Repeated three-column features            | Features are forced into equal teaser cards and repeated down the page                                             | Group by workflow, narrative sequence, comparison, demonstration, or actual hierarchy                                       |
 
 ## Additional tells
@@ -28,12 +28,12 @@ interest,” revise it.
 - Fake logos, users, testimonials, metrics, activity, or charts.
 - Oversized headlines that consume the viewport but communicate little.
 - Icon-in-circle headings repeated for every section.
-- The same radius, shadow, padding, and centered alignment at every level.
+- The same radius, shadow, padding, and centred alignment at every level.
 - A dark navy or white background with a purple-blue gradient as the automatic
   notion of “tech.”
 - Glassmorphism added to a product that has no visual or spatial reason for it.
 - Motion on every entrance, hover, and scroll event with no hierarchy.
-- Desktop layouts that become one long stack on mobile without reprioritization.
+- Desktop layouts that become one long stack on mobile without reprioritisation.
 - A screen made visually “clean” by hiding labels, state, or essential actions.
 
 ## Review questions

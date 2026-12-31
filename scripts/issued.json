@@ -1,0 +1,18 @@
+{
+  "coursera-foundational-principles.pdf": {
+    "sha256": "0fa5803778d5da2f46f52233c63b577b392a69d3dcb6f88ced2033a7b013ed98",
+    "page": [792, 612]
+  },
+  "coursera-second-language-acquisition.pdf": {
+    "sha256": "802307262c5dd95d6d988bd71408b4e395518986214dd06522499b9a862942b0",
+    "page": [792, 612]
+  },
+  "world-tesol-academy-120-hour-tesol-tefl.pdf": {
+    "sha256": "0bd64d603721738abe296e0aa7ebc9b7ed679488cdfd17c7500cd12c047d6cc5",
+    "page": [2000, 1413]
+  },
+  "world-tesol-academy-recommendation.pdf": {
+    "sha256": "00eeff486245eed303383a05b164fafb2894b60ed8687b83d1d3cb42ee9c8ad7",
+    "page": [595, 842]
+  }
+}

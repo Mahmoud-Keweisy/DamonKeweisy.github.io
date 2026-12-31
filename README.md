@@ -1,104 +1,48 @@
-# Damon Keweisy — teacher portfolio
+# Mahmoud Keweisy, English teacher
 
-A static, editorial portfolio for Damon Keweisy, an English Teacher in Warsaw.
-The site is built around British English, RP pronunciation, practical
-communication and verifiable teaching qualifications.
+A one-page professional profile for schools, published as static files on GitHub Pages. Next.js builds the page once; visitors receive HTML, CSS and a 3 KB script. The certificate viewer loads PDF.js only when someone opens a document.
 
-## Architecture
+**Not released.** Every ordinary build asks search engines to stay away. Releasing needs Mahmoud's approval and follows [the deployment runbook](docs/DEPLOYMENT.md).
 
-- Next.js App Router with static export and Server Components by default
-- Typed source content under `content/`
-- Small client islands for navigation, PDF.js certificate rendering and the
-  introduction-film ending with its accessible transcript
-- Tailwind CSS 4 for the build pipeline, with a bespoke semantic-token system in
-  `app/globals.css`
-- GitHub Pages deployment from generated `out/` output
+## Work on it
 
-The local content model and components take precedence over external component
-examples. Read `AGENTS.md` and `docs/design/` before changing user-facing work.
+Node 24 and npm 11.
 
-## Local development
-
-Use the Node and npm versions declared in `.nvmrc` and `package.json`.
-
-```bash
+```sh
 npm ci
-npm run dev
+npx playwright install chromium firefox webkit
+npm run dev        # http://127.0.0.1:3000/DamonKeweisy.github.io
 ```
 
-The complete local quality sequence is:
+## Check it
 
-```bash
-npm run check:format
-npm run lint
-npm run typecheck
-npm run check:content
-npm run check:certificates
-npm run check:media
-npm run build
-npm run check:pages
-npm run test:e2e
+```sh
+npm run check:format && npm run lint && npm run typecheck
+npm run check:content && npm run check:certificates && npm run check:media
+npm run build && npm run check:pages
+npm run test:e2e   # the finished export, in three browser engines
+npm run preview    # http://127.0.0.1:4173/DamonKeweisy.github.io/
 ```
 
-`npm run clean` removes only `.next/` and `out/`. Playwright covers Chromium,
-Firefox and WebKit; install its local browser binaries with
-`npx playwright install chromium firefox webkit` when needed.
+`npm run review -- "/a/folder/outside/the/repository"` packs the whole site into one HTML file that opens from disk, for private review.
 
-## Content and evidence
+## Where things are
 
-- `content/profile.ts` — identity, positioning and contact details
-- `content/experience.ts` — teaching and secondary professional experience
-- `content/teaching.ts` — approach, classroom practice and sample frameworks
-- `content/qualifications.ts` — education, skills, languages and development
-- `content/certificates.ts` — public credential model
-- `content/media.ts` — explicit introduction-film asset availability
-- `content/media-provenance.json` — approved media hashes, geometry, codecs and
-  caption provenance
-- `content/certificate-provenance.json` — source mapping, hashes, geometry and
-  annotation evidence for the four original PDFs
+| Path                   | Holds                                                                  |
+| ---------------------- | ---------------------------------------------------------------------- |
+| `content/`             | Every fact and sentence on the site. Start here for a text change.     |
+| `components/`          | The sections, rendered at build time                                   |
+| `styles/`              | One file per section, in cascade layers; `tokens.css` sets the palette |
+| `client/`              | The browser script: menu, print, certificate wall and viewer           |
+| `public/certificates/` | The issuers' original PDFs. Never edit them.                           |
+| `scripts/`             | Build steps, checks and the generators below                           |
 
-The certificate originals live in `public/certificates/`. Do not edit or
-re-export them. `npm run check:certificates` verifies their byte hashes and
-metadata; `npm run sync:pdf-assets` refreshes the checked-in PDF.js worker and
-standard-font assets after an intentional `pdfjs-dist` update.
+Four generators write committed files, and only need running when their source changes: `npm run materials` (paint, walnut, moulding, daylight, lamplight), `npm run logos` (the employers' logos), `npm run previews` (certificate previews from the PDFs) and `npm run identity` (icons and social image, after a build).
 
-## Introduction film
+## Design
 
-The approved 78.6-second film, deliberate poster and en-GB WebVTT track live in
-`public/media/`. The supplied film already contains open English captions, so
-the maintained text track is not attached as a second overlapping caption
-layer; the HTML transcript remains available immediately below the player.
-Playback never autostarts, uses metadata-only preload and ends in the contact
-composition.
+[Direction](docs/design/DESIGN_DIRECTION.md), [system](docs/design/DESIGN_SYSTEM.md) and [accessibility](docs/design/ACCESSIBILITY.md).
 
-`content/media.ts` publishes all media paths and the transcript together.
-`content/media-provenance.json` records source properties and immutable hashes;
-`npm run check:media` verifies the files, caption timing, transcript contract
-and fast-start delivery. When replacing the film, update the video, deliberate
-poster, accurate captions, transcript and provenance record as one reviewed
-change.
+## Licences
 
-## Design references
-
-Updateable design guidance is pinned as git submodules under
-`vendor/design-references/`. The selection and usage contract is documented in
-`docs/design/REFERENCE_USAGE.md`. References inform decisions; they are not
-runtime dependencies or permission to bypass the established local system.
-
-Initialise or refresh them with:
-
-```bash
-git submodule update --init --recursive
-git submodule update --remote --merge
-```
-
-Review upstream changes before committing a new submodule revision.
-
-## Deployment
-
-`.github/workflows/ci.yml` runs the clean quality, build, browser and
-accessibility suite. `.github/workflows/deploy.yml` deploys `out/` with the
-official GitHub Pages actions only after CI succeeds on `main`; manual dispatch
-also runs the critical checks before upload. `npm run check:pages` validates the
-finished artifact, including root routing, `.nojekyll`, Pages size/link rules,
-canonical metadata and extension-bearing icon/social-image assets.
+Baskervville and Commissioner are under the SIL Open Font License; the notices are in `public/licences/`. PDF.js is under Apache 2.0, and its licence ships beside it. The certificates belong to their issuers and appear as evidence of Mahmoud's training.
